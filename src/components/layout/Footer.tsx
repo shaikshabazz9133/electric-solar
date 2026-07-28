@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone, Zap } from "lucide-react";
 import { footerNav, fullAddress, siteConfig } from "@/lib/site";
 import { Container } from "@/components/ui/Section";
+import { StaggerGroup, StaggerItem } from "@/components/ui/Reveal";
 import { Logo } from "@/components/ui/Logo";
 import { Aurora } from "@/components/ui/CircuitField";
 import { SocialIcon } from "./SocialIcon";
@@ -155,16 +156,15 @@ export function Footer() {
           <h2 className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-brand-200/85">
             Proudly serving Central Texas
           </h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
+          <StaggerGroup className="mt-4 flex flex-wrap gap-2" stagger={0.04} as="ul">
             {siteConfig.serviceAreas.map((area) => (
-              <li
-                key={area}
-                className="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[0.8125rem] text-brand-100/80"
-              >
-                {area}
-              </li>
+              <StaggerItem key={area} as="li">
+                <span className="inline-block rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[0.8125rem] text-brand-100/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400/50 hover:bg-white/10 hover:text-white">
+                  {area}
+                </span>
+              </StaggerItem>
             ))}
-          </ul>
+          </StaggerGroup>
         </div>
 
         {/* Bottom bar */}
@@ -187,7 +187,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${siteConfig.shortName} on ${social.label}`}
-                    className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-brand-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-600 hover:text-white"
+                    className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-brand-200 transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:border-brand-400 hover:bg-brand-600 hover:text-white"
                   >
                     <SocialIcon name={social.icon} className="size-[1.05rem]" />
                   </a>

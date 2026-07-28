@@ -24,7 +24,7 @@ export function ProjectCard({
       {/* Artwork */}
       <div
         className={cn(
-          "relative overflow-hidden",
+          "sheen-group relative overflow-hidden",
           large ? "aspect-[16/10] lg:aspect-[16/9]" : "aspect-[16/10]",
         )}
       >

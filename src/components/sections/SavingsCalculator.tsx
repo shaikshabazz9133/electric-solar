@@ -1,7 +1,9 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { useId, useMemo, useState } from "react";
 import { ArrowRight, BatteryCharging, Info, Sun } from "lucide-react";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 import { Container, Eyebrow } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Counter } from "@/components/ui/Counter";
@@ -339,6 +341,10 @@ export function SavingsCalculator() {
   );
 }
 
+/**
+ * Each figure rolls over when it changes, so dragging the slider visibly
+ * recalculates the whole panel rather than silently swapping text.
+ */
 function ResultCell({
   label,
   value,
@@ -348,14 +354,27 @@ function ResultCell({
   value: string;
   hint: string;
 }) {
+  const reduce = usePrefersReducedMotion();
+
   return (
-    <div className="bg-brand-950/70 px-5 py-4 backdrop-blur-sm">
+    <div className="group/cell bg-brand-950/70 px-5 py-4 backdrop-blur-sm transition-colors duration-300 hover:bg-brand-900/70">
       <dt className="text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-brand-200/80">
         {label}
       </dt>
       <dd>
-        <span className="mt-1.5 block font-display text-xl font-bold text-white tabular-nums">
-          {value}
+        <span className="mt-1.5 block h-7 overflow-hidden font-display text-xl font-bold text-white tabular-nums">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={value}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -14 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="block"
+            >
+              {value}
+            </motion.span>
+          </AnimatePresence>
         </span>
         <span className="mt-1 block text-[0.75rem] text-brand-200/75">{hint}</span>
       </dd>

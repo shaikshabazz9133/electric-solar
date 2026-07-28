@@ -111,18 +111,24 @@ export function StaggerGroup({
   className,
   amount = 0.15,
   stagger = 0.08,
+  as = "div",
 }: {
   children: ReactNode;
   className?: string;
   amount?: number;
   stagger?: number;
+  as?: ElementType;
 }) {
   const reduce = usePrefersReducedMotion();
+  const MotionTag = motion[as as keyof typeof motion] as typeof motion.div;
 
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) {
+    const Tag = as as ElementType;
+    return <Tag className={className}>{children}</Tag>;
+  }
 
   return (
-    <motion.div
+    <MotionTag
       className={className}
       variants={{
         hidden: {},
@@ -133,7 +139,7 @@ export function StaggerGroup({
       viewport={{ once: true, amount, margin: "0px 0px -60px 0px" }}
     >
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }
 
@@ -151,20 +157,26 @@ export function StaggerItem({
   children,
   className,
   lift = false,
+  as = "div",
 }: {
   children: ReactNode;
   className?: string;
   /** Adds a slight scale-up to the entrance — good for cards. */
   lift?: boolean;
+  as?: ElementType;
 }) {
   const reduce = usePrefersReducedMotion();
+  const MotionTag = motion[as as keyof typeof motion] as typeof motion.div;
 
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) {
+    const Tag = as as ElementType;
+    return <Tag className={className}>{children}</Tag>;
+  }
 
   return (
-    <motion.div className={className} variants={lift ? stagger3d : staggerChild}>
+    <MotionTag className={className} variants={lift ? stagger3d : staggerChild}>
       {children}
-    </motion.div>
+    </MotionTag>
   );
 }
 
@@ -225,7 +237,7 @@ export function SplitWords({
 
   return (
     <MotionTag
-      className={cn("[perspective:800px]", className)}
+      className={cn("perspective-midrange", className)}
       variants={wordParent}
       initial="hidden"
       transition={{ delayChildren: delay }}

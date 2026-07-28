@@ -1,12 +1,15 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 
 type State = "idle" | "loading" | "done" | "error";
 
 export function NewsletterForm() {
   const id = useId();
+  const reduce = usePrefersReducedMotion();
   const [state, setState] = useState<State>("idle");
   const [email, setEmail] = useState("");
 
@@ -56,24 +59,37 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={state === "loading" || state === "done"}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-6 text-[0.9375rem] font-semibold text-brand-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-50 disabled:pointer-events-none disabled:opacity-70"
+          className="sheen-hover relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-white px-6 text-[0.9375rem] font-semibold text-brand-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-50 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-70"
         >
-          {state === "loading" ? (
-            <>
-              <Loader2 aria-hidden className="size-4 animate-spin" />
-              Joining
-            </>
-          ) : state === "done" ? (
-            <>
-              <Check aria-hidden className="size-4" />
-              Subscribed
-            </>
-          ) : (
-            <>
-              Subscribe
-              <ArrowRight aria-hidden className="size-4" />
-            </>
-          )}
+          {/* Each label swaps with a small vertical roll, so the state change
+              is legible even out of the corner of your eye. */}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={state}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="inline-flex items-center gap-2"
+            >
+              {state === "loading" ? (
+                <>
+                  <Loader2 aria-hidden className="size-4 animate-spin" />
+                  Joining
+                </>
+              ) : state === "done" ? (
+                <>
+                  <Check aria-hidden className="size-4" />
+                  Subscribed
+                </>
+              ) : (
+                <>
+                  Subscribe
+                  <ArrowRight aria-hidden className="size-4" />
+                </>
+              )}
+            </motion.span>
+          </AnimatePresence>
         </button>
       </div>
 
@@ -83,19 +99,30 @@ export function NewsletterForm() {
         aria-live="polite"
         className="mt-2.5 min-h-5 px-1 text-[0.8125rem]"
       >
-        {state === "error" ? (
-          <span className="text-flag-300">
-            Please enter a valid email address.
-          </span>
-        ) : state === "done" ? (
-          <span className="text-brand-200">
-            You&apos;re on the list — look out for the next issue.
-          </span>
-        ) : (
-          <span className="text-brand-200/85">
-            Unsubscribe any time. We never share your address.
-          </span>
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={state}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="inline-block"
+          >
+            {state === "error" ? (
+              <span className="text-flag-300">
+                Please enter a valid email address.
+              </span>
+            ) : state === "done" ? (
+              <span className="text-brand-200">
+                You&apos;re on the list — look out for the next issue.
+              </span>
+            ) : (
+              <span className="text-brand-200/85">
+                Unsubscribe any time. We never share your address.
+              </span>
+            )}
+          </motion.span>
+        </AnimatePresence>
       </p>
     </form>
   );

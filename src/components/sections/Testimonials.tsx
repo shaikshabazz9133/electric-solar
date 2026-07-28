@@ -37,7 +37,7 @@ export function Testimonials() {
 
   return (
     <section
-      className="section-y relative isolate overflow-hidden bg-ink-50/60"
+      className="section-y group/reviews relative isolate overflow-hidden bg-ink-50/60"
       aria-roledescription="carousel"
       aria-label="Customer reviews"
       onMouseEnter={() => setPaused(true)}
@@ -124,7 +124,7 @@ export function Testimonials() {
                   >
                     <Quote
                       aria-hidden
-                      className="absolute right-8 top-8 size-14 text-brand-50"
+                      className="animate-bob-slow absolute right-8 top-8 size-14 text-brand-50"
                       strokeWidth={1.5}
                     />
 
@@ -136,18 +136,26 @@ export function Testimonials() {
                     </div>
 
                     <blockquote className="relative mt-6 flex-1">
-                      <p className="text-lg leading-relaxed text-ink-800 sm:text-xl">
+                      <motion.p
+                        initial={reduce ? false : { opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        className="text-lg leading-relaxed text-ink-800 sm:text-xl"
+                      >
                         &ldquo;{active.quote}&rdquo;
-                      </p>
+                      </motion.p>
                     </blockquote>
 
                     <figcaption className="mt-8 flex items-center gap-4 border-t border-ink-100 pt-6">
-                      <span
+                      <motion.span
                         aria-hidden
+                        initial={reduce ? false : { scale: 0.6, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ type: "spring", stiffness: 380, damping: 18, delay: 0.12 }}
                         className="grid size-12 shrink-0 place-items-center rounded-full bg-linear-to-br from-brand-600 to-brand-800 font-display text-sm font-bold text-white"
                       >
                         {active.initials}
-                      </span>
+                      </motion.span>
                       <span>
                         <span className="block font-semibold text-ink-950">
                           {active.name}
@@ -173,12 +181,27 @@ export function Testimonials() {
                       aria-label={`Review ${dotIndex + 1} of ${testimonials.length}: ${item.name}`}
                       onClick={() => go(dotIndex, dotIndex > index ? 1 : -1)}
                       className={cn(
-                        "h-2 rounded-full transition-all duration-300",
+                        "h-2 overflow-hidden rounded-full transition-all duration-300",
                         dotIndex === index
-                          ? "w-8 bg-brand-600"
+                          ? // The track sits behind the countdown fill; with
+                            // motion off there is no fill, so keep it solid.
+                            reduce
+                            ? "w-8 bg-brand-600"
+                            : "w-8 bg-brand-200"
                           : "w-2 bg-ink-300 hover:bg-ink-400",
                       )}
-                    />
+                    >
+                      {/* Autoplay countdown. Keyed on `index` so it restarts
+                          with each slide, and paused by the same hover that
+                          pauses the timer. */}
+                      {dotIndex === index && !reduce ? (
+                        <span
+                          key={index}
+                          aria-hidden
+                          className="animate-autoplay block size-full origin-left rounded-full bg-brand-600 group-hover/reviews:[animation-play-state:paused] group-focus-within/reviews:[animation-play-state:paused]"
+                        />
+                      ) : null}
+                    </button>
                   ))}
                 </div>
 

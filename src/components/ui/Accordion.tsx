@@ -34,7 +34,7 @@ export function Accordion({
           <div
             key={item.question}
             className={cn(
-              "overflow-hidden rounded-2xl border transition-colors duration-300",
+              "relative overflow-hidden rounded-2xl border transition-colors duration-300",
               tone === "light"
                 ? isOpen
                   ? "border-brand-200 bg-white shadow-lift"
@@ -44,6 +44,15 @@ export function Accordion({
                   : "border-white/10 bg-white/5 hover:border-white/20",
             )}
           >
+            {/* Accent rail that grows down the open item */}
+            <span
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute inset-y-0 left-0 w-1 origin-top rounded-l-2xl transition-transform duration-500 ease-out",
+                tone === "light" ? "bg-brand-600" : "bg-brand-300",
+                isOpen ? "scale-y-100" : "scale-y-0",
+              )}
+            />
             <h3>
               <button
                 id={buttonId}
@@ -91,14 +100,17 @@ export function Accordion({
                   transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p
+                  <motion.p
+                    initial={reduce ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                     className={cn(
                       "px-5 pb-6 text-[0.9375rem] leading-relaxed sm:px-6",
                       tone === "light" ? "text-ink-600" : "text-brand-100/80",
                     )}
                   >
                     {item.answer}
-                  </p>
+                  </motion.p>
                 </motion.div>
               ) : null}
             </AnimatePresence>

@@ -54,7 +54,15 @@ export function Logo({
       )}
       aria-label={`${siteConfig.name} — home`}
     >
-      <LogoMark className="size-10 shrink-0 transition-transform duration-500 group-hover:scale-105 sm:size-11" />
+      {/* The mark sits over a glow that charges up on hover — a two-frame
+          nod to the bolt in the logo without animating anything constantly. */}
+      <span className="relative shrink-0">
+        <span
+          aria-hidden
+          className="absolute inset-0 -z-10 scale-90 rounded-xl bg-brand-500/60 opacity-0 blur-lg transition-all duration-500 group-hover:scale-125 group-hover:opacity-100"
+        />
+        <LogoMark className="size-10 transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-110 sm:size-11" />
+      </span>
       <span className="flex flex-col leading-none">
         <span
           className={cn(
