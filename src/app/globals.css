@@ -1,26 +1,303 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ==========================================================================
+   NorthStar Electric & Solar — Design System
+   Palette is anchored on "Old Glory Blue" (#002868) and "Old Glory Red"
+   (#BF0A30) from the American flag, extended into full accessible scales.
+   ========================================================================== */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  /* -- Brand blue (primary) ------------------------------------------------ */
+  --color-brand-50: #eff5ff;
+  --color-brand-100: #dbe7ff;
+  --color-brand-200: #bed4ff;
+  --color-brand-300: #91b7ff;
+  --color-brand-400: #5c8efc;
+  --color-brand-500: #3566f4;
+  --color-brand-600: #1f45e5;
+  --color-brand-700: #1834c4;
+  --color-brand-800: #162c95;
+  --color-brand-900: #002868; /* Old Glory Blue */
+  --color-brand-950: #001740;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* -- Accent red (used sparingly: urgency, emergency, highlights) --------- */
+  --color-flag-50: #fff1f3;
+  --color-flag-100: #ffe0e5;
+  --color-flag-200: #ffc6cf;
+  --color-flag-300: #ff9aab;
+  --color-flag-400: #fb5e79;
+  --color-flag-500: #ef2f51;
+  --color-flag-600: #d91336;
+  --color-flag-700: #bf0a30; /* Old Glory Red */
+  --color-flag-800: #9b0c2b;
+  --color-flag-900: #830f2a;
+
+  /* -- Neutral ink --------------------------------------------------------- */
+  --color-ink-50: #f6f8fb;
+  --color-ink-100: #eceff5;
+  --color-ink-200: #d6dce8;
+  --color-ink-300: #b2bdd1;
+  --color-ink-400: #8797b4;
+  --color-ink-500: #5f6f94; /* 5.0:1 on white — safe for small secondary text */
+  --color-ink-600: #4f5d7e;
+  --color-ink-700: #414c66;
+  --color-ink-800: #384156;
+  --color-ink-900: #2a3145;
+  --color-ink-950: #10131f;
+
+  /* -- Typography ---------------------------------------------------------- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* Fluid display sizes — scale smoothly from 360px to 1440px viewports */
+  --text-display-2xl: clamp(2.5rem, 1.4rem + 4.6vw, 3.875rem);
+  --text-display-2xl--line-height: 1.02;
+  --text-display-2xl--letter-spacing: -0.035em;
+  --text-display-2xl--font-weight: 800;
+
+  --text-display-xl: clamp(2.25rem, 1.45rem + 3.6vw, 4rem);
+  --text-display-xl--line-height: 1.06;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-xl--font-weight: 800;
+
+  --text-display-lg: clamp(1.875rem, 1.35rem + 2.35vw, 3rem);
+  --text-display-lg--line-height: 1.12;
+  --text-display-lg--letter-spacing: -0.025em;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-md: clamp(1.5rem, 1.2rem + 1.35vw, 2.125rem);
+  --text-display-md--line-height: 1.2;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-md--font-weight: 700;
+
+  /* -- Elevation ----------------------------------------------------------- */
+  --shadow-soft: 0 1px 2px rgb(16 19 31 / 0.04),
+    0 6px 16px -6px rgb(16 19 31 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(16 19 31 / 0.04),
+    0 18px 40px -18px rgb(16 19 31 / 0.22);
+  --shadow-float: 0 4px 8px rgb(16 19 31 / 0.05),
+    0 32px 64px -28px rgb(0 40 104 / 0.35);
+  --shadow-glow: 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 24px 60px -20px rgb(53 102 244 / 0.45);
+
+  /* -- Radii --------------------------------------------------------------- */
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  /* -- Motion -------------------------------------------------------------- */
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-shimmer: shimmer 1.7s ease-in-out infinite;
+  --animate-float-slow: float-slow 9s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(200%);
+    }
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -18px, 0);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.7;
+    }
+    70% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor targets so the sticky header never covers them */
+    scroll-padding-top: 6.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-ink-800);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    color: var(--color-ink-950);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A single, consistent, high-contrast focus ring across the whole site */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-900);
+    color: #ffffff;
+  }
+
+  /* Respect the OS "reduce motion" preference everywhere, including
+     Framer Motion transforms that would otherwise animate. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Composed utilities
+   ========================================================================== */
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Frosted panel used for the header, mega-menu and floating cards */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgb(255 255 255 / 0.6);
+}
+
+@utility glass-dark {
+  background-color: rgb(0 23 64 / 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+
+/* Gradient text used for the accent words in headlines */
+@utility text-gradient-brand {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-brand-600) 0%,
+    var(--color-brand-400) 45%,
+    var(--color-brand-700) 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-light {
+  background-image: linear-gradient(
+    100deg,
+    #ffffff 0%,
+    var(--color-brand-200) 55%,
+    #ffffff 100%
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint engineering grid — echoes circuitry without being literal */
+@utility bg-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(255 255 255 / 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility bg-grid-ink {
+  background-image: linear-gradient(
+      to right,
+      rgb(0 40 104 / 0.055) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(0 40 104 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Section rhythm — one knob for vertical spacing across the whole site */
+@utility section-y {
+  padding-block: 4.5rem;
+
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+
+  @media (width >= 80rem) {
+    padding-block: 7.5rem;
+  }
+}
+
+/* Hides scrollbars on horizontal rails while keeping them scrollable */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
