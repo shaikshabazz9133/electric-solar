@@ -93,6 +93,145 @@
   --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-spin-slow: spin 22s linear infinite;
 
+  /* Ambient background motion — slow enough to read as "alive", never busy */
+  --animate-aurora: aurora 22s ease-in-out infinite;
+  --animate-aurora-slow: aurora 34s ease-in-out infinite reverse;
+  --animate-grid-drift: grid-drift 26s linear infinite;
+  --animate-bob: bob 7s ease-in-out infinite;
+  --animate-bob-slow: bob 11s ease-in-out infinite;
+  --animate-glow-soft: glow-soft 6s ease-in-out infinite;
+
+  /* Signature "current flowing through a conductor" motion */
+  --animate-current: current 3.4s linear infinite;
+  --animate-current-slow: current 5.2s linear infinite;
+  --animate-spark: spark 3.6s ease-in-out infinite;
+  --animate-draw: draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  /* Text / surface treatments */
+  --animate-gradient-pan: gradient-pan 7s ease-in-out infinite;
+  --animate-sheen: sheen 4.5s ease-in-out infinite;
+
+  /* Route transition */
+  /* `backwards` (not `both`) so no transform survives the animation — a
+     lingering transform would become a containing block and break the
+     `lg:sticky` rails inside page content. */
+  --animate-page-in: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  @keyframes aurora {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0.85;
+    }
+    33% {
+      transform: translate3d(6%, -8%, 0) scale(1.12);
+      opacity: 1;
+    }
+    66% {
+      transform: translate3d(-5%, 6%, 0) scale(0.94);
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes grid-drift {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 64px 64px;
+    }
+  }
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0);
+    }
+  }
+
+  @keyframes glow-soft {
+    0%,
+    100% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.9;
+      transform: scale(1.06);
+    }
+  }
+
+  /* Dash offset march — reads as current travelling along a circuit trace */
+  @keyframes current {
+    from {
+      stroke-dashoffset: 320;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes spark {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    12%,
+    28% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    45% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: var(--draw-length, 300);
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes gradient-pan {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes sheen {
+    0%,
+    72%,
+    100% {
+      transform: translateX(-130%) skewX(-18deg);
+    }
+    88% {
+      transform: translateX(230%) skewX(-18deg);
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
   @keyframes marquee {
     from {
       transform: translateX(0);
@@ -289,6 +428,96 @@
 
   @media (width >= 80rem) {
     padding-block: 7.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Motion utilities
+   -------------------------------------------------------------------------- */
+
+/* Same grid as `bg-grid`, but slowly drifting one cell — subliminal movement
+   behind dark hero fields. */
+@utility bg-grid-drift {
+  background-image: linear-gradient(
+      to right,
+      rgb(255 255 255 / 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: var(--animate-grid-drift);
+}
+
+/* Gradient text that slowly pans. Pairs with `text-gradient-*`. */
+@utility text-gradient-animate {
+  background-size: 220% 220%;
+  animation: var(--animate-gradient-pan);
+}
+
+/* A light sweep that crosses the element every few seconds. Apply to a
+   `relative overflow-hidden` surface. */
+@utility sheen {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.18) 45%,
+      rgb(255 255 255 / 0.32) 50%,
+      rgb(255 255 255 / 0.18) 55%,
+      transparent 100%
+    );
+    animation: var(--animate-sheen);
+  }
+}
+
+/* Hover-only version, used on buttons so the gloss follows intent. */
+@utility sheen-hover {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.28) 50%,
+      transparent 100%
+    );
+    transform: translateX(-130%) skewX(-18deg);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+/* Pointer-tracked highlight. `--spot-x` / `--spot-y` are written by the
+   `Spotlight` component; the fallback keeps the card sane before first move. */
+@utility spotlight-surface {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      22rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      var(--spot-color, rgb(53 102 244 / 0.16)),
+      transparent 65%
+    );
+  }
+
+  &:hover::before {
+    opacity: 1;
   }
 }
 

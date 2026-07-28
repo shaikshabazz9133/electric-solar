@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Container, Eyebrow } from "@/components/ui/Section";
@@ -16,7 +17,7 @@ export function Testimonials() {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [paused, setPaused] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const go = useCallback(
     (next: number, dir: number) => {

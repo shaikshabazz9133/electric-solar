@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Counter } from "@/components/ui/Counter";
+import { CircuitField } from "@/components/ui/CircuitField";
+import { Spotlight } from "@/components/ui/Tilt";
 import { Icon } from "@/lib/icons";
 
 const pillars = [
@@ -48,9 +50,13 @@ export function WhyUs() {
           <Reveal className="h-full lg:col-span-2">
             <article className="relative isolate flex h-full flex-col justify-between overflow-hidden rounded-4xl bg-brand-950 p-8 text-white sm:p-10">
               <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-                <div className="absolute inset-0 bg-grid opacity-60" />
-                <div className="absolute -right-16 -top-16 size-72 rounded-full bg-brand-500/30 blur-3xl" />
-                <div className="absolute -bottom-20 -left-10 size-72 rounded-full bg-brand-700/40 blur-3xl" />
+                <div className="bg-grid-drift absolute inset-0 opacity-60" />
+                <div className="animate-aurora absolute -right-16 -top-16 size-72 rounded-full bg-brand-500/30 blur-3xl" />
+                <div
+                  className="animate-aurora-slow absolute -bottom-20 -left-10 size-72 rounded-full bg-brand-700/40 blur-3xl"
+                  style={{ animationDelay: "-8s" }}
+                />
+                <CircuitField className="text-brand-400/50" opacity={0.4} />
               </div>
 
               <div>
@@ -167,12 +173,18 @@ function PillarCard({
 }) {
 
   return (
-    <article className="group h-full rounded-4xl border border-ink-100 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
-      <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition-all duration-500 group-hover:bg-brand-600 group-hover:text-white group-hover:ring-brand-600">
-        <Icon name={icon} aria-hidden className="size-5" />
-      </span>
-      <h3 className="mt-5 font-display text-lg font-bold text-ink-950">{title}</h3>
-      <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-ink-600">{body}</p>
-    </article>
+    <Spotlight className="h-full">
+      <article className="spotlight-surface group relative isolate h-full overflow-hidden rounded-4xl border border-ink-100 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
+        <span className="relative grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white group-hover:ring-brand-600">
+          <Icon name={icon} aria-hidden className="size-5" />
+        </span>
+        <h3 className="relative mt-5 font-display text-lg font-bold text-ink-950">
+          {title}
+        </h3>
+        <p className="relative mt-2.5 text-[0.9375rem] leading-relaxed text-ink-600">
+          {body}
+        </p>
+      </article>
+    </Spotlight>
   );
 }

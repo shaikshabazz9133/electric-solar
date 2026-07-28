@@ -3,6 +3,7 @@ import { ArrowUpRight, Clock, Mail, MapPin, Phone, Zap } from "lucide-react";
 import { footerNav, fullAddress, siteConfig } from "@/lib/site";
 import { Container } from "@/components/ui/Section";
 import { Logo } from "@/components/ui/Logo";
+import { Aurora } from "@/components/ui/CircuitField";
 import { SocialIcon } from "./SocialIcon";
 import { NewsletterForm } from "./NewsletterForm";
 
@@ -12,9 +13,8 @@ export function Footer() {
   return (
     <footer className="relative isolate overflow-hidden bg-brand-950 text-brand-100/85">
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid opacity-50" />
-        <div className="absolute -left-40 top-0 size-128 rounded-full bg-brand-700/25 blur-3xl" />
-        <div className="absolute -right-32 bottom-0 size-112 rounded-full bg-brand-600/20 blur-3xl" />
+        <div className="bg-grid-drift absolute inset-0 opacity-50" />
+        <Aurora />
         {/* A single red hairline — the flag reference, used once */}
         <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-flag-600/35 to-transparent" />
       </div>

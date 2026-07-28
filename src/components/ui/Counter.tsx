@@ -1,6 +1,7 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, useInView } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 import { useEffect, useRef, useState } from "react";
 
 /**
@@ -24,7 +25,7 @@ export function Counter({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.5 });
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [animated, setAnimated] = useState(0);
 
   useEffect(() => {

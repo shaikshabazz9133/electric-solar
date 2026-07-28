@@ -4,6 +4,7 @@ import { Icon } from "@/lib/icons";
 import { services, type Service } from "@/lib/data/services";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { StaggerGroup, StaggerItem, Reveal } from "@/components/ui/Reveal";
+import { Tilt } from "@/components/ui/Tilt";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -36,10 +37,21 @@ export function ServiceCard({
         )}
       />
 
+      {/* Live accent rail — sweeps across the top edge on hover */}
+      <span
+        aria-hidden
+        className={cn(
+          "pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100",
+          featured
+            ? "bg-linear-to-r from-brand-400 via-white/70 to-transparent"
+            : "bg-linear-to-r from-brand-600 via-brand-400 to-transparent",
+        )}
+      />
+
       <div className="relative flex flex-1 flex-col">
         <span
           className={cn(
-            "grid size-14 place-items-center rounded-2xl transition-all duration-500 group-hover:scale-105",
+            "grid size-14 place-items-center rounded-2xl transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110",
             featured
               ? "bg-white/10 text-brand-200 ring-1 ring-white/15 group-hover:bg-brand-500 group-hover:text-white"
               : "bg-linear-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-100 group-hover:from-brand-600 group-hover:to-brand-700 group-hover:text-white group-hover:ring-brand-600",
@@ -128,8 +140,10 @@ export function ServicesGrid() {
 
         <StaggerGroup className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, index) => (
-            <StaggerItem key={service.slug} className="h-full">
-              <ServiceCard service={service} featured={index === 1} />
+            <StaggerItem key={service.slug} className="h-full" lift>
+              <Tilt className="h-full" max={5} scale={1.015}>
+                <ServiceCard service={service} featured={index === 1} />
+              </Tilt>
             </StaggerItem>
           ))}
         </StaggerGroup>

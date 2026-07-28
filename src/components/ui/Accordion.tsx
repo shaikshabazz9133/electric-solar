@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -20,7 +21,7 @@ export function Accordion({
 }) {
   const [open, setOpen] = useState<number | null>(defaultOpen);
   const baseId = useId();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>

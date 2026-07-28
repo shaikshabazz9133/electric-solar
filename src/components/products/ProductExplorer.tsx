@@ -1,6 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/hooks";
+import { Tilt } from "@/components/ui/Tilt";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { ProductCard } from "./ProductCard";
@@ -23,7 +25,7 @@ export function ProductExplorer({
   const [category, setCategory] = useState(initialCategory);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("featured");
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const visible = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -186,7 +188,9 @@ export function ProductExplorer({
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full"
               >
-                <ProductCard product={product} />
+                <Tilt className="h-full" max={5} scale={1.015}>
+                  <ProductCard product={product} />
+                </Tilt>
               </motion.div>
             ))}
           </AnimatePresence>
