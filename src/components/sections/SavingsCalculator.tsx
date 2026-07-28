@@ -5,6 +5,7 @@ import { ArrowRight, BatteryCharging, Info, Sun } from "lucide-react";
 import { Container, Eyebrow } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Counter } from "@/components/ui/Counter";
+import { Aurora, CircuitField } from "@/components/ui/CircuitField";
 import { Button } from "@/components/ui/Button";
 import { cn, formatCurrency } from "@/lib/utils";
 
@@ -80,9 +81,9 @@ export function SavingsCalculator() {
       className="relative isolate overflow-hidden bg-brand-950 py-20 sm:py-24 lg:py-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid opacity-60" />
-        <div className="absolute -left-32 top-1/4 size-128 rounded-full bg-brand-600/25 blur-3xl" />
-        <div className="absolute -right-24 bottom-0 size-112 rounded-full bg-brand-500/20 blur-3xl" />
+        <div className="bg-grid-drift absolute inset-0 opacity-60" />
+        <Aurora />
+        <CircuitField className="text-brand-400/50" opacity={0.35} />
       </div>
 
       <Container>

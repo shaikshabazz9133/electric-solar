@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 import { ArrowRight, CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 import { cn } from "@/lib/utils";
@@ -72,7 +73,7 @@ export function ContactForm({
   defaultService?: string;
 }) {
   const formId = useId();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [values, setValues] = useState<Values>({
     ...initial,
     service: defaultService ?? "",

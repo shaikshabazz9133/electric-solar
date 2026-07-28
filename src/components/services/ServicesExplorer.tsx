@@ -1,6 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/hooks";
+import { Tilt } from "@/components/ui/Tilt";
 import { useState } from "react";
 import { ServiceCard } from "@/components/sections/ServicesGrid";
 import { serviceCategories, services } from "@/lib/data/services";
@@ -8,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export function ServicesExplorer() {
   const [category, setCategory] = useState<(typeof serviceCategories)[number]>("All");
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const visible =
     category === "All"
@@ -64,7 +66,9 @@ export function ServicesExplorer() {
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="h-full"
             >
-              <ServiceCard service={service} />
+              <Tilt className="h-full" max={5} scale={1.015}>
+                <ServiceCard service={service} />
+              </Tilt>
             </motion.div>
           ))}
         </AnimatePresence>

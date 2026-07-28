@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container, Eyebrow } from "./Section";
 import { Reveal } from "./Reveal";
+import { Aurora, CircuitField } from "./CircuitField";
 import { cn } from "@/lib/utils";
 
 export type Crumb = { label: string; href?: string };
@@ -65,9 +66,9 @@ export function PageHero({
     >
       {/* Ambient light */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-grid opacity-60" />
-        <div className="absolute -left-32 -top-40 size-136 rounded-full bg-brand-600/25 blur-3xl" />
-        <div className="absolute -right-24 top-10 size-104 rounded-full bg-brand-500/20 blur-3xl" />
+        <div className="bg-grid-drift absolute inset-0 opacity-60" />
+        <Aurora />
+        <CircuitField className="text-brand-400/60" opacity={0.4} />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-brand-950 to-transparent" />
       </div>
 
@@ -85,7 +86,7 @@ export function PageHero({
             </Reveal>
           ) : null}
 
-          <Reveal delay={0.08}>
+          <Reveal delay={0.08} blur duration={0.75}>
             <h1 className="max-w-4xl text-display-xl text-white">{title}</h1>
           </Reveal>
 
@@ -105,7 +106,7 @@ export function PageHero({
                 {stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="bg-brand-950/60 px-5 py-4 backdrop-blur-sm"
+                    className="group bg-brand-950/60 px-5 py-4 backdrop-blur-sm transition-colors duration-300 hover:bg-brand-900/70"
                   >
                     <dt className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-brand-200/70">
                       {stat.label}

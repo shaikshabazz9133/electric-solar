@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
 } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/hooks";
 import {
   ArrowRight,
   ChevronDown,
@@ -33,7 +33,7 @@ export function Header() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {

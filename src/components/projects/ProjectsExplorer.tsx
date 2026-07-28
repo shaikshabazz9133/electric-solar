@@ -1,6 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/hooks";
+import { Tilt } from "@/components/ui/Tilt";
 import { useState } from "react";
 import { ProjectCard } from "./ProjectCard";
 import { projects, projectSectors } from "@/lib/data/projects";
@@ -8,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export function ProjectsExplorer() {
   const [sector, setSector] = useState<(typeof projectSectors)[number]>("All");
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const visible =
     sector === "All"
@@ -65,7 +67,9 @@ export function ProjectsExplorer() {
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               className="h-full"
             >
-              <ProjectCard project={project} priority={index < 3} />
+              <Tilt className="h-full" max={5} glareClassName="rounded-4xl">
+                <ProjectCard project={project} priority={index < 3} />
+              </Tilt>
             </motion.div>
           ))}
         </AnimatePresence>

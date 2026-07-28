@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
+import { Tilt } from "@/components/ui/Tilt";
 import { Button } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { getFeaturedProjects } from "@/lib/data/projects";
@@ -32,14 +33,18 @@ export function ProjectsShowcase() {
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-5">
-          <Reveal className="lg:col-span-3">
-            <ProjectCard project={lead} size="large" />
+          <Reveal className="lg:col-span-3" zoom>
+            <Tilt max={4} scale={1.01} glareClassName="rounded-4xl">
+              <ProjectCard project={lead} size="large" />
+            </Tilt>
           </Reveal>
 
           <div className="grid gap-6 lg:col-span-2">
             {rest.map((project, index) => (
-              <Reveal key={project.slug} delay={0.08 * (index + 1)}>
-                <ProjectCard project={project} />
+              <Reveal key={project.slug} delay={0.08 * (index + 1)} direction="left">
+                <Tilt max={5} glareClassName="rounded-4xl">
+                  <ProjectCard project={project} />
+                </Tilt>
               </Reveal>
             ))}
           </div>

@@ -78,7 +78,7 @@ export function SectionHeading({
         </Reveal>
       ) : null}
 
-      <Reveal delay={0.06}>
+      <Reveal delay={0.06} blur duration={0.7}>
         <Heading
           id={id}
           className={cn(

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/Reveal";
+import { Tilt } from "@/components/ui/Tilt";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/lib/icons";
 import { productCategories, products } from "@/lib/data/products";
@@ -63,8 +64,10 @@ export function ProductsPreview() {
 
         <StaggerGroup className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((product) => (
-            <StaggerItem key={product.id} className="h-full">
-              <ProductCard product={product} />
+            <StaggerItem key={product.id} className="h-full" lift>
+              <Tilt className="h-full" max={5} scale={1.015}>
+                <ProductCard product={product} />
+              </Tilt>
             </StaggerItem>
           ))}
         </StaggerGroup>

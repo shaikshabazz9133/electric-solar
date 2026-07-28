@@ -1,5 +1,6 @@
 import { Container, SectionHeading } from "@/components/ui/Section";
 import { StaggerGroup, StaggerItem } from "@/components/ui/Reveal";
+import { DrawLine } from "@/components/ui/Parallax";
 import { Icon } from "@/lib/icons";
 
 const steps = [
@@ -44,22 +45,23 @@ export function Process() {
           description="The most common complaint about our industry is not price — it is not knowing what happens next. Here is exactly what happens next."
         />
 
-        <StaggerGroup className="relative mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {/* Connector rail */}
-          <div
-            aria-hidden
+        <StaggerGroup className="relative mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6" stagger={0.12}>
+          {/* Connector rail — draws itself along the steps as they arrive */}
+          <DrawLine
+            orientation="both"
+            duration={1.4}
             className="pointer-events-none absolute left-7 top-4 hidden h-[calc(100%-2rem)] w-px bg-linear-to-b from-brand-200 via-brand-200 to-transparent md:block lg:left-0 lg:top-7 lg:h-px lg:w-full lg:bg-linear-to-r"
           />
 
           {steps.map((step, index) => {
             return (
-              <StaggerItem key={step.title} className="relative">
+              <StaggerItem key={step.title} className="group relative" lift>
                 <div className="relative flex gap-5 lg:block">
                   <div className="relative shrink-0">
-                    <span className="relative z-10 grid size-14 place-items-center rounded-2xl bg-white text-brand-700 shadow-lift ring-1 ring-brand-100 transition-all duration-500 hover:-translate-y-1 hover:bg-brand-600 hover:text-white hover:ring-brand-600">
+                    <span className="relative z-10 grid size-14 place-items-center rounded-2xl bg-white text-brand-700 shadow-lift ring-1 ring-brand-100 transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-brand-600 group-hover:text-white group-hover:ring-brand-600">
                       <Icon name={step.icon} aria-hidden className="size-6" />
                     </span>
-                    <span className="absolute -right-1.5 -top-1.5 z-20 grid size-6 place-items-center rounded-full bg-brand-900 font-display text-[0.6875rem] font-bold text-white ring-2 ring-white">
+                    <span className="absolute -right-1.5 -top-1.5 z-20 grid size-6 place-items-center rounded-full bg-brand-900 font-display text-[0.6875rem] font-bold text-white ring-2 ring-white transition-transform duration-500 group-hover:scale-125">
                       {index + 1}
                     </span>
                   </div>

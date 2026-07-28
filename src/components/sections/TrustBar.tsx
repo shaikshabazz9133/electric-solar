@@ -14,9 +14,9 @@ export function TrustBar() {
             return (
               <li
                 key={badge.label}
-                className="flex items-center gap-3 px-6 sm:px-9"
+                className="group/badge flex items-center gap-3 px-6 sm:px-9"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition-all duration-300 group-hover/badge:scale-110 group-hover/badge:bg-brand-600 group-hover/badge:text-white">
                   <Icon name={badge.icon} aria-hidden className="size-[1.15rem]" />
                 </span>
                 <span className="whitespace-nowrap">

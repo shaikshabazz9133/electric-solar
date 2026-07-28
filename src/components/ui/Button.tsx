@@ -11,8 +11,10 @@ type Variant =
   | "danger";
 type Size = "sm" | "md" | "lg";
 
+// `sheen-hover` paints a gloss that sweeps across on hover; `overflow-hidden`
+// keeps it inside the pill. The outline focus ring is unaffected by it.
 const base =
-  "group relative inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-tight transition-all duration-300 ease-out will-change-transform disabled:pointer-events-none disabled:opacity-55 whitespace-nowrap";
+  "group relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold tracking-tight transition-all duration-300 ease-out will-change-transform sheen-hover active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55 whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
   primary:
