@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import { ArrowRight, CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
@@ -118,9 +118,24 @@ export function ContactForm({
         role="status"
         className="rounded-4xl border border-emerald-200 bg-emerald-50/60 p-8 text-center sm:p-12"
       >
-        <span className="mx-auto grid size-16 place-items-center rounded-full bg-emerald-600 text-white">
-          <CheckCircle2 aria-hidden className="size-8" />
-        </span>
+        <motion.span
+          initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 320, damping: 16, delay: 0.1 }}
+          className="relative mx-auto grid size-16 place-items-center rounded-full bg-emerald-600 text-white"
+        >
+          {/* One ring pulses outward on arrival, then stops */}
+          {reduce ? null : (
+            <motion.span
+              aria-hidden
+              initial={{ scale: 1, opacity: 0.6 }}
+              animate={{ scale: 1.9, opacity: 0 }}
+              transition={{ duration: 1.1, delay: 0.25, ease: "easeOut" }}
+              className="absolute inset-0 rounded-full bg-emerald-500"
+            />
+          )}
+          <CheckCircle2 aria-hidden className="relative size-8" />
+        </motion.span>
         <h2 className="mt-6 font-display text-2xl font-bold text-ink-950">
           Thanks, {values.name.split(" ")[0]} — that&apos;s with us
         </h2>
@@ -164,18 +179,34 @@ export function ContactForm({
         hours.
       </p>
 
-      {hasErrors ? (
-        <div
-          role="alert"
-          className="mt-6 flex items-start gap-3 rounded-2xl border border-flag-200 bg-flag-50 p-4 text-[0.875rem] text-flag-800"
-        >
-          <TriangleAlert aria-hidden className="mt-0.5 size-4.5 shrink-0" />
-          <span>
-            Please check the highlighted fields — {Object.keys(errors).length}{" "}
-            {Object.keys(errors).length === 1 ? "needs" : "need"} attention.
-          </span>
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {hasErrors ? (
+          <motion.div
+            role="alert"
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            animate={
+              reduce
+                ? { opacity: 1 }
+                : // A short shake: the alert only ever appears in response to
+                  // a failed submit, so it should read as a rejection.
+                  { opacity: 1, y: 0, x: [0, -7, 6, -4, 0] }
+            }
+            exit={{ opacity: 0 }}
+            transition={{
+              duration: 0.28,
+              ease: [0.22, 1, 0.36, 1],
+              x: { duration: 0.42, ease: "easeOut" },
+            }}
+            className="mt-6 flex items-start gap-3 rounded-2xl border border-flag-200 bg-flag-50 p-4 text-[0.875rem] text-flag-800"
+          >
+            <TriangleAlert aria-hidden className="mt-0.5 size-4.5 shrink-0" />
+            <span>
+              Please check the highlighted fields — {Object.keys(errors).length}{" "}
+              {Object.keys(errors).length === 1 ? "needs" : "need"} attention.
+            </span>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <div className="mt-7 grid gap-5 sm:grid-cols-2">
         <Field
@@ -397,10 +428,10 @@ export function ContactForm({
 function inputClass(hasError: boolean) {
   return cn(
     "h-12 w-full rounded-2xl border bg-ink-50/60 px-4 text-[0.9375rem] text-ink-900",
-    "placeholder:text-ink-500 transition-colors focus:bg-white focus:outline-none",
+    "placeholder:text-ink-500 transition-all duration-300 focus:bg-white focus:outline-none",
     hasError
-      ? "border-flag-400 focus:border-flag-500"
-      : "border-ink-200 focus:border-brand-400",
+      ? "border-flag-400 focus:border-flag-500 focus:shadow-[0_0_0_4px_rgba(191,10,48,0.12)]"
+      : "border-ink-200 focus:border-brand-400 focus:shadow-[0_0_0_4px_rgba(53,102,244,0.12)]",
   );
 }
 

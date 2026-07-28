@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileCallBar } from "@/components/layout/MobileCallBar";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { OrganizationJsonLd, WebsiteJsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/lib/site";
 
@@ -107,6 +108,7 @@ export default function RootLayout({
 
         <Footer />
         <MobileCallBar />
+        <BackToTop />
 
         <OrganizationJsonLd />
         <WebsiteJsonLd />
