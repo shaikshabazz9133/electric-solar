@@ -314,7 +314,7 @@ export function SavingsCalculator() {
                   />
                 </Button>
                 <Button
-                  href="/services/solar-panel-systems"
+                  href="/services/solar"
                   size="md"
                   variant="outline-light"
                   fullWidth

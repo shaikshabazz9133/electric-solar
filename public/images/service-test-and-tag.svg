@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <defs>
+    <linearGradient id="bg-i7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f5d7e"/>
+      <stop offset="55%" stop-color="#2a3145"/>
+      <stop offset="100%" stop-color="#10131f"/>
+    </linearGradient>
+    <radialGradient id="glow-i7" cx="0.25" cy="0.2" r="0.75">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-i7" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0 H0 V60" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5"/>
+    </pattern>
+    <filter id="soft-i7" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg-i7)"/>
+  <rect width="1200" height="900" fill="url(#grid-i7)"/>
+  <circle cx="180" cy="140" r="240" fill="#ffffff" fill-opacity="0.14" filter="url(#soft-i7)"/>
+  <circle cx="1060" cy="800" r="220" fill="#ffffff" fill-opacity="0.1" filter="url(#soft-i7)"/>
+  <g><path d="M120 210 H1080" stroke="rgba(255,255,255,0.35)" stroke-width="4" stroke-linecap="round"/><path d="M240 210 V300" stroke="rgba(255,255,255,0.4)" stroke-width="4"/><rect x="150" y="300" width="180" height="282" rx="26" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/><circle cx="240" cy="342" r="13" fill="rgba(255,255,255,0.85)"/><path d="M198 468 l32 36 l66 -78" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M470 210 V370" stroke="rgba(255,255,255,0.4)" stroke-width="4"/><rect x="380" y="370" width="180" height="282" rx="26" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/><circle cx="470" cy="412" r="13" fill="rgba(255,255,255,0.85)"/><path d="M428 538 l32 36 l66 -78" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M700 210 V300" stroke="rgba(255,255,255,0.4)" stroke-width="4"/><rect x="610" y="300" width="180" height="282" rx="26" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/><circle cx="700" cy="342" r="13" fill="rgba(255,255,255,0.85)"/><path d="M658 468 l32 36 l66 -78" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M930 210 V370" stroke="rgba(255,255,255,0.4)" stroke-width="4"/><rect x="840" y="370" width="180" height="282" rx="26" fill="rgba(255,255,255,0.36)" stroke="rgba(255,255,255,0.5)" stroke-width="3"/><circle cx="930" cy="412" r="13" fill="rgba(255,255,255,0.85)"/><path d="M888 538 l32 36 l66 -78" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <rect width="1200" height="900" fill="url(#glow-i7)"/>
+</svg>

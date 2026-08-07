@@ -3,6 +3,9 @@
  * Swap these values to re-skin the site for a different business.
  */
 
+import { productCategories } from "@/lib/data/products";
+import { services } from "@/lib/data/services";
+
 export const siteConfig = {
   name: "NorthStar Electric & Solar",
   shortName: "NorthStar",
@@ -72,120 +75,39 @@ export type NavChild = {
 export type NavItem = {
   label: string;
   href: string;
-  /** Mega-menu columns, rendered on desktop and as an accordion on mobile. */
+  /** Mega-menu entries, rendered on desktop and as an accordion on mobile. */
   children?: NavChild[];
-  featured?: {
-    eyebrow: string;
-    title: string;
-    body: string;
-    href: string;
-    cta: string;
-  };
+  /** Line shown along the foot of the mega-menu, beside the "view all" link. */
+  menuNote?: string;
 };
 
+/**
+ * The two mega-menus are projected from the catalogue data rather than typed
+ * out again here, so a new service or product category shows up in the header
+ * the moment it is added — labels, artwork and links can never drift apart.
+ */
 export const mainNav: NavItem[] = [
   {
     label: "Services",
     href: "/services",
-    children: [
-      {
-        label: "Residential Electrical",
-        href: "/services/residential-electrical",
-        description: "Rewiring, panels, lighting and safe modern circuits.",
-        icon: "plug",
-      },
-      {
-        label: "Solar Panel Systems",
-        href: "/services/solar-panel-systems",
-        description: "Roof and ground arrays engineered for your usage.",
-        icon: "sun",
-      },
-      {
-        label: "Battery Storage",
-        href: "/services/battery-storage",
-        description: "Keep the lights on when the grid goes down.",
-        icon: "battery",
-      },
-      {
-        label: "EV Charger Installation",
-        href: "/services/ev-charger-installation",
-        description: "Level 2 home chargers and commercial charging bays.",
-        icon: "ev",
-      },
-      {
-        label: "Panel & Service Upgrades",
-        href: "/services/panel-upgrades",
-        description: "200A and 400A upgrades for electrified homes.",
-        icon: "gauge",
-      },
-      {
-        label: "Generators & Backup Power",
-        href: "/services/generators-backup-power",
-        description: "Standby generators sized, installed and serviced.",
-        icon: "zap",
-      },
-      {
-        label: "Commercial & Industrial",
-        href: "/services/commercial-industrial",
-        description: "Fit-outs, three-phase distribution and maintenance.",
-        icon: "building",
-      },
-      {
-        label: "Safety Inspections & Testing",
-        href: "/services/safety-inspections",
-        description: "Thermal scans, compliance reports and remediation.",
-        icon: "shield",
-      },
-    ],
-    featured: {
-      eyebrow: "24/7 Emergency",
-      title: "Power out? We answer in under 60 seconds.",
-      body: "A licensed electrician is dispatched to most Central Texas addresses within two hours — nights, weekends and holidays included.",
-      href: "/contact",
-      cta: "Call the emergency line",
-    },
+    menuNote: "Not sure what you need? We'll tell you honestly.",
+    children: services.map((service) => ({
+      label: service.title,
+      href: `/services/${service.slug}`,
+      description: service.short,
+      icon: service.icon,
+    })),
   },
   {
     label: "Products",
     href: "/products",
-    children: [
-      {
-        label: "Solar Panels",
-        href: "/products?category=solar-panels",
-        description: "Tier-1 modules from 400W to 460W.",
-        icon: "sun",
-      },
-      {
-        label: "Inverters",
-        href: "/products?category=inverters",
-        description: "String, hybrid and microinverter platforms.",
-        icon: "cpu",
-      },
-      {
-        label: "Batteries",
-        href: "/products?category=batteries",
-        description: "10–40 kWh stackable home storage.",
-        icon: "battery",
-      },
-      {
-        label: "EV Chargers",
-        href: "/products?category=ev-chargers",
-        description: "Level 2 hardwired and plug-in units.",
-        icon: "ev",
-      },
-      {
-        label: "Heat Pumps & HVAC",
-        href: "/products?category=heat-pumps",
-        description: "High-SEER systems that pair with solar.",
-        icon: "thermometer",
-      },
-      {
-        label: "Panels & Switchgear",
-        href: "/products?category=switchgear",
-        description: "Smart load centers and surge protection.",
-        icon: "gauge",
-      },
-    ],
+    menuNote: "Everything we sell, we also install and warrant ourselves.",
+    children: productCategories.map((category) => ({
+      label: category.label,
+      href: `/products?category=${category.slug}`,
+      description: category.blurb,
+      icon: category.icon,
+    })),
   },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
@@ -196,14 +118,10 @@ export const mainNav: NavItem[] = [
 export const footerNav = [
   {
     title: "Services",
-    links: [
-      { label: "Residential Electrical", href: "/services/residential-electrical" },
-      { label: "Solar Panel Systems", href: "/services/solar-panel-systems" },
-      { label: "Battery Storage", href: "/services/battery-storage" },
-      { label: "EV Charger Installation", href: "/services/ev-charger-installation" },
-      { label: "Panel & Service Upgrades", href: "/services/panel-upgrades" },
-      { label: "Commercial & Industrial", href: "/services/commercial-industrial" },
-    ],
+    links: services.map((service) => ({
+      label: service.title,
+      href: `/services/${service.slug}`,
+    })),
   },
   {
     title: "Company",

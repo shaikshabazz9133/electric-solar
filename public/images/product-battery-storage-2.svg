@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <defs>
+    <linearGradient id="bg-i22" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2a6f"/>
+      <stop offset="55%" stop-color="#002868"/>
+      <stop offset="100%" stop-color="#00102e"/>
+    </linearGradient>
+    <radialGradient id="glow-i22" cx="0.25" cy="0.2" r="0.75">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-i22" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0 H0 V60" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5"/>
+    </pattern>
+    <filter id="soft-i22" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg-i22)"/>
+  <rect width="1200" height="900" fill="url(#grid-i22)"/>
+  <circle cx="180" cy="140" r="240" fill="#ffffff" fill-opacity="0.14" filter="url(#soft-i22)"/>
+  <circle cx="1060" cy="800" r="220" fill="#ffffff" fill-opacity="0.1" filter="url(#soft-i22)"/>
+  <g><rect x="130" y="598.8" width="60" height="161.20000000000002" rx="14" fill="rgba(255,255,255,0.24)"/><rect x="228" y="487.2" width="60" height="272.8" rx="14" fill="rgba(255,255,255,0.29)"/><rect x="326" y="375.59999999999997" width="60" height="384.40000000000003" rx="14" fill="rgba(255,255,255,0.33)"/><rect x="424" y="264" width="60" height="496" rx="14" fill="rgba(255,255,255,0.38)"/><rect x="522" y="164.79999999999995" width="60" height="595.2" rx="14" fill="rgba(255,255,255,0.42)"/><rect x="620" y="214.39999999999998" width="60" height="545.6" rx="14" fill="rgba(255,255,255,0.40)"/><rect x="718" y="326" width="60" height="434" rx="14" fill="rgba(255,255,255,0.35)"/><rect x="816" y="437.59999999999997" width="60" height="322.40000000000003" rx="14" fill="rgba(255,255,255,0.31)"/><rect x="914" y="536.8" width="60" height="223.20000000000002" rx="14" fill="rgba(255,255,255,0.27)"/><rect x="1012" y="623.6" width="60" height="136.4" rx="14" fill="rgba(255,255,255,0.23)"/></g>
+  <rect width="1200" height="900" fill="url(#glow-i22)"/>
+</svg>

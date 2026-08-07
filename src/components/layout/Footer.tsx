@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, Clock, Mail, MapPin, Phone, Zap } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { footerNav, fullAddress, siteConfig } from "@/lib/site";
 import { Container } from "@/components/ui/Section";
 import { StaggerGroup, StaggerItem } from "@/components/ui/Reveal";
-import { Logo } from "@/components/ui/Logo";
 import { Aurora } from "@/components/ui/CircuitField";
 import { SocialIcon } from "./SocialIcon";
-import { NewsletterForm } from "./NewsletterForm";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -22,14 +20,15 @@ export function Footer() {
 
       <Container className="pb-10 pt-16 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.15fr_2fr]">
-          {/* Brand + contact */}
+          {/* Contact */}
           <div>
-            <Logo tone="dark" />
-            <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed">
-              {siteConfig.description}
-            </p>
+            {/* Heading matches the link columns so the four tops line up now
+                that the brand block above it is gone. */}
+            <h2 className="font-display text-sm font-bold uppercase tracking-[0.14em] text-white">
+              Get in touch
+            </h2>
 
-            <ul className="mt-8 flex flex-col gap-4 text-[0.9375rem]">
+            <ul className="mt-5 flex flex-col gap-4 text-[0.9375rem]">
               <li>
                 <a
                   href={siteConfig.phoneHref}
@@ -91,7 +90,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Link columns + newsletter */}
+          {/* Link columns */}
           <div className="grid gap-10 sm:grid-cols-3">
             {footerNav.map((column) => (
               <nav key={column.title} aria-label={column.title}>
@@ -129,25 +128,6 @@ export function Footer() {
                 </ul>
               </nav>
             ))}
-
-            <div className="sm:col-span-3">
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm sm:p-7">
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                  <div className="max-w-md">
-                    <h2 className="flex items-center gap-2 font-display text-lg font-bold text-white">
-                      <Zap aria-hidden className="size-4.5 text-brand-300" />
-                      The Grid Report
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed">
-                      One email a month: rebate deadlines, tariff changes and
-                      plain-English guidance on electrifying your home. No sales
-                      pitches.
-                    </p>
-                  </div>
-                  <NewsletterForm />
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 

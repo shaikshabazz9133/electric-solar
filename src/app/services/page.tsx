@@ -9,7 +9,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 export const metadata: Metadata = {
   title: "Electrical & Solar Services",
   description:
-    "Residential and commercial electrical, solar, battery storage, EV charging, generators and safety inspections across Austin and Central Texas. Fixed-price quotes, 25-year workmanship warranty.",
+    "Solar, battery storage, air conditioning, EV charging, residential electrical, heat pumps, induction cooktops, test and tag and meter box upgrades across Austin and Central Texas. Fixed-price quotes, 25-year workmanship warranty.",
   alternates: { canonical: "/services" },
 };
 
@@ -19,10 +19,10 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Services"
         title="Everything that carries current, under one licence"
-        description="Eight service lines, one accountable team. Whether it is a dead circuit at 2am or a 65 kW commercial array, the same company designs it, installs it and warrants it."
+        description="Nine service lines, one accountable team. Whether it is a dead circuit at 2am or a 65 kW rooftop array, the same company designs it, installs it and warrants it."
         crumbs={[{ label: "Services" }]}
         stats={[
-          { value: "8", label: "Service lines" },
+          { value: "9", label: "Service lines" },
           { value: "4,100+", label: "Projects delivered" },
           { value: "< 2 hrs", label: "Emergency response" },
           { value: "25 yrs", label: "Workmanship warranty" },
