@@ -20,7 +20,12 @@ import {
   Zap,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { mainNav, siteConfig, type NavItem } from "@/lib/site";
+import {
+  mainNav,
+  siteConfig,
+  type NavChild,
+  type NavItem,
+} from "@/lib/site";
 import { Icon } from "@/lib/icons";
 import { useScrolledPast } from "@/lib/hooks";
 import { cn, slugify } from "@/lib/utils";
@@ -302,8 +307,6 @@ function MegaMenu({
   onMouseEnter: () => void;
   onMouseLeave: () => void;
 }) {
-  const wide = Boolean(item.featured);
-
   return (
     <motion.div
       onMouseEnter={onMouseEnter}
@@ -315,76 +318,19 @@ function MegaMenu({
       id={`megamenu-${slugify(item.label)}`}
       className="container-page absolute inset-x-0 top-full z-50 hidden pt-3 lg:block"
     >
-      <div
-        className={cn(
-          "mx-auto overflow-hidden rounded-3xl border border-white/60 bg-white/95 shadow-float backdrop-blur-xl",
-          wide ? "max-w-4xl" : "max-w-2xl",
-        )}
-      >
-        <div className={cn("grid", wide && "lg:grid-cols-[1fr_17rem]")}>
-          <div className="grid gap-1 p-3 sm:grid-cols-2">
-            {item.children?.map((child) => {
-              return (
-                <Link
-                  key={child.label}
-                  href={child.href}
-                  className="group/item flex gap-3 rounded-2xl p-3 transition-colors duration-200 hover:bg-brand-50"
-                >
-                  <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-100 transition-all duration-300 group-hover/item:from-brand-600 group-hover/item:to-brand-700 group-hover/item:text-white group-hover/item:ring-brand-600">
-                    <Icon name={child.icon} aria-hidden className="size-[1.15rem]" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-1 text-[0.9375rem] font-semibold text-ink-950">
-                      {child.label}
-                      <ArrowRight
-                        aria-hidden
-                        className="size-3.5 -translate-x-1 text-brand-600 opacity-0 transition-all duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100"
-                      />
-                    </span>
-                    <span className="mt-0.5 block text-[0.8125rem] leading-snug text-ink-500">
-                      {child.description}
-                    </span>
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-
-          {item.featured ? (
-            <div className="relative isolate m-3 overflow-hidden rounded-2xl bg-brand-950 p-6 text-white">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 -z-10"
-              >
-                <div className="absolute inset-0 bg-grid opacity-70" />
-                <div className="absolute -right-10 -top-10 size-40 rounded-full bg-flag-600/30 blur-2xl" />
-                <div className="absolute -bottom-12 -left-8 size-40 rounded-full bg-brand-500/40 blur-2xl" />
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-flag-700 px-2.5 py-1 text-[0.625rem] font-bold uppercase tracking-[0.14em]">
-                <Zap aria-hidden className="size-3" />
-                {item.featured.eyebrow}
-              </span>
-              <p className="mt-4 font-display text-lg font-bold leading-snug">
-                {item.featured.title}
-              </p>
-              <p className="mt-2 text-[0.8125rem] leading-relaxed text-brand-100/80">
-                {item.featured.body}
-              </p>
-              <a
-                href={siteConfig.emergencyPhoneHref}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white underline decoration-brand-400 decoration-2 underline-offset-4 transition-colors hover:text-brand-200"
-              >
-                {item.featured.cta}
-                <ArrowRight aria-hidden className="size-4" />
-              </a>
-            </div>
-          ) : null}
+      {/* Both menus share a width so the panel does not jump when you slide
+          from one trigger to the next. */}
+      <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-white/60 bg-white/95 shadow-float backdrop-blur-xl">
+        {/* The panel never scrolls the page: on short laptop screens the grid
+            takes over the overflow instead of pushing the viewport. */}
+        <div className="grid max-h-[min(30rem,calc(100vh-11rem))] grid-cols-2 gap-1 overflow-y-auto overscroll-contain p-3 xl:grid-cols-3">
+          {item.children?.map((child) => (
+            <MenuRow key={child.label} child={child} />
+          ))}
         </div>
 
         <div className="flex items-center justify-between gap-4 border-t border-ink-100 bg-ink-50/70 px-5 py-3.5">
-          <p className="text-[0.8125rem] text-ink-500">
-            Not sure what you need? We&apos;ll tell you honestly.
-          </p>
+          <p className="text-[0.8125rem] text-ink-500">{item.menuNote}</p>
           <Link
             href={item.href}
             className="inline-flex items-center gap-1.5 text-[0.8125rem] font-semibold text-brand-700 hover:text-brand-800"
@@ -395,6 +341,32 @@ function MegaMenu({
         </div>
       </div>
     </motion.div>
+  );
+}
+
+/** Icon beside a two-line description — used for the services menu. */
+function MenuRow({ child }: { child: NavChild }) {
+  return (
+    <Link
+      href={child.href}
+      className="group/item flex gap-3 rounded-2xl p-3 transition-colors duration-200 hover:bg-brand-50"
+    >
+      <span className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-xl bg-linear-to-br from-brand-50 to-brand-100 text-brand-700 ring-1 ring-brand-100 transition-all duration-300 group-hover/item:from-brand-600 group-hover/item:to-brand-700 group-hover/item:text-white group-hover/item:ring-brand-600">
+        <Icon name={child.icon} aria-hidden className="size-[1.15rem]" />
+      </span>
+      <span className="min-w-0">
+        <span className="flex items-center gap-1 text-[0.9375rem] font-semibold text-ink-950">
+          {child.label}
+          <ArrowRight
+            aria-hidden
+            className="size-3.5 -translate-x-1 text-brand-600 opacity-0 transition-all duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100"
+          />
+        </span>
+        <span className="mt-0.5 line-clamp-2 text-[0.8125rem] leading-snug text-ink-500">
+          {child.description}
+        </span>
+      </span>
+    </Link>
   );
 }
 
@@ -502,12 +474,19 @@ function MobileDrawer({
                               <Link
                                 href={child.href}
                                 onClick={onClose}
-                                className="flex items-center gap-3 rounded-xl px-3 py-3 text-[0.9375rem] font-medium text-ink-600 transition-colors hover:bg-brand-50 hover:text-brand-700"
+                                className="group/item flex items-center gap-3 rounded-xl px-2 py-2.5 text-[0.9375rem] font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-700"
                               >
-                                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700">
+                                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700 transition-colors duration-300 group-hover/item:bg-brand-600 group-hover/item:text-white">
                                   <Icon name={child.icon} aria-hidden className="size-4" />
                                 </span>
-                                {child.label}
+                                <span className="min-w-0">
+                                  <span className="block leading-snug">
+                                    {child.label}
+                                  </span>
+                                  <span className="mt-0.5 line-clamp-1 text-[0.75rem] text-ink-500">
+                                    {child.description}
+                                  </span>
+                                </span>
                               </Link>
                             </li>
                           );

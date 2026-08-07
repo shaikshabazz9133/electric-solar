@@ -4,7 +4,11 @@ export type Service = {
   short: string;
   summary: string;
   icon: string;
-  category: "Electrical" | "Solar & Storage" | "Commercial";
+  category:
+    | "Electrical"
+    | "Solar & Storage"
+    | "Heating & Cooling"
+    | "Compliance & Safety";
   heroStat: { value: string; label: string };
   highlights: string[];
   scope: { title: string; body: string; icon: string }[];
@@ -17,68 +21,8 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "residential-electrical",
-    title: "Residential Electrical",
-    short: "Rewiring, lighting, circuits and safe modern power for your home.",
-    summary:
-      "From a single stubborn outlet to a whole-home rewire, our licensed electricians bring older houses up to current NEC code and make new builds effortless to live in.",
-    icon: "plug",
-    category: "Electrical",
-    heroStat: { value: "4,100+", label: "homes serviced" },
-    highlights: [
-      "Whole-home rewiring and knob-and-tube replacement",
-      "Recessed, accent and landscape lighting design",
-      "Dedicated circuits for kitchens, offices and workshops",
-      "Smart switches, dimmers and home automation wiring",
-      "GFCI / AFCI protection and surge suppression",
-    ],
-    scope: [
-      {
-        title: "Diagnostics that actually find the fault",
-        body: "Thermal imaging and circuit tracing locate the real problem instead of replacing parts until something works.",
-        icon: "activity",
-      },
-      {
-        title: "Code-correct, inspection-ready work",
-        body: "Every circuit is labelled, torqued to spec and documented so your next inspection or appraisal is painless.",
-        icon: "clipboard",
-      },
-      {
-        title: "Clean, respectful installs",
-        body: "Drop cloths, boot covers and a tidy jobsite. We patch what we cut and haul away what we remove.",
-        icon: "sparkles",
-      },
-    ],
-    process: [
-      { title: "Walkthrough", body: "We map your existing circuits and listen to what is actually frustrating you." },
-      { title: "Fixed-price scope", body: "A written quote with line items — no allowances, no surprise change orders." },
-      { title: "Install", body: "Licensed electricians, permits pulled, and daily updates while we are on site." },
-      { title: "Sign-off", body: "Photo documentation, panel schedule and a 25-year workmanship warranty." },
-    ],
-    faqs: [
-      {
-        question: "How do I know if my home needs rewiring?",
-        answer:
-          "Recurring breaker trips, warm faceplates, two-prong outlets, cloth or aluminium conductors, and any panel older than 40 years are all strong signals. Our safety inspection gives you a circuit-by-circuit report so you can plan the work in stages if you prefer.",
-      },
-      {
-        question: "Do you pull permits?",
-        answer:
-          "Always. Permits and inspections are included in the quoted price for every job that requires them, and we schedule the inspection on your behalf.",
-      },
-      {
-        question: "Can you work around my family's schedule?",
-        answer:
-          "Yes. We stage rewires room by room so you keep power where you need it, and we can work evenings or weekends at no premium for planned projects.",
-      },
-    ],
-    priceFrom: "$189 service call",
-    turnaround: "Next-day booking",
-    image: "/images/service-residential.svg",
-  },
-  {
-    slug: "solar-panel-systems",
-    title: "Solar Panel Systems",
+    slug: "solar",
+    title: "Solar",
     short: "Roof and ground-mount arrays engineered around your real usage.",
     summary:
       "We design solar around twelve months of your actual consumption data, not a sales average — then install it with the same crew that engineered it.",
@@ -137,8 +81,8 @@ export const services: Service[] = [
     image: "/images/service-solar.svg",
   },
   {
-    slug: "battery-storage",
-    title: "Battery Storage",
+    slug: "battery",
+    title: "Battery",
     short: "Keep the lights, fridge and Wi-Fi on when the grid goes down.",
     summary:
       "Stackable home batteries that carry your essential loads through an outage, shave peak-rate consumption, and pair with any solar array — new or existing.",
@@ -197,8 +141,68 @@ export const services: Service[] = [
     image: "/images/service-battery.svg",
   },
   {
-    slug: "ev-charger-installation",
-    title: "EV Charger Installation",
+    slug: "air-conditioning",
+    title: "Air Conditioning",
+    short: "Split, ducted and multi-zone cooling sized for your rooms.",
+    summary:
+      "Cooling that is sized by calculation rather than habit — quiet, efficient systems installed with the electrical work, condensate and commissioning all handled by one crew.",
+    icon: "aircon",
+    category: "Heating & Cooling",
+    heroStat: { value: "19 dB", label: "quietest indoor unit" },
+    highlights: [
+      "Wall-mounted splits, ducted systems and multi-head layouts",
+      "Room-by-room heat load calculation before we quote",
+      "Inverter compressors that hold temperature instead of cycling",
+      "Dedicated circuits, isolators and tidy conduit included",
+      "Filter, drainage and airflow checks at every service visit",
+    ],
+    scope: [
+      {
+        title: "Sized on heat load",
+        body: "Glazing, orientation, ceiling height and insulation go into the calculation — an oversized unit costs more and dehumidifies worse.",
+        icon: "ruler",
+      },
+      {
+        title: "One crew, one invoice",
+        body: "Refrigeration and electrical work are done together, so no one is waiting on another trade to energise the system.",
+        icon: "handshake",
+      },
+      {
+        title: "Commissioned properly",
+        body: "Superheat and subcooling logged, airflow balanced and drainage fall-tested before we hand over the remote.",
+        icon: "clipboard",
+      },
+    ],
+    process: [
+      { title: "Site visit", body: "We measure the rooms, check the switchboard capacity and agree unit positions." },
+      { title: "Fixed quote", body: "Line-itemed pricing covering equipment, brackets, pipework, electrical and make-good." },
+      { title: "Install", body: "Most single-head installs are done in a day; ducted systems take two to three." },
+      { title: "Handover", body: "Commissioning sheet, warranty registration and a walkthrough of the controller." },
+    ],
+    faqs: [
+      {
+        question: "Split system or ducted?",
+        answer:
+          "Splits are cheaper per room and let you cool only what you use. Ducted is neater and better for whole-home comfort when the roof space allows it. We will price both when either would genuinely work.",
+      },
+      {
+        question: "Will my switchboard handle another circuit?",
+        answer:
+          "We check available capacity and spare ways before quoting. If the board is full, we tell you the cost of the upgrade up front instead of discovering it on install day.",
+      },
+      {
+        question: "How often should it be serviced?",
+        answer:
+          "Filters every few months, a full service annually. Neglected filters are the single most common cause of poor cooling and high running costs.",
+      },
+    ],
+    priceFrom: "From $2,190 installed",
+    turnaround: "Often same week",
+    image: "/images/service-air-conditioning.svg",
+  },
+  {
+    slug: "ev-charger",
+    title: "EV Charger",
     short: "Level 2 home charging and multi-bay commercial charging.",
     summary:
       "A properly sized circuit, a clean cable run and a charger that actually delivers its rated amps — installed by electricians who understand load calculations.",
@@ -215,7 +219,7 @@ export const services: Service[] = [
     scope: [
       {
         title: "Load calculation, always",
-        body: "We run a full NEC load calc before quoting so your charger never trips the main during a Texas summer.",
+        body: "We run a full load calc before quoting so your charger never trips the main during a Texas summer.",
         icon: "gauge",
       },
       {
@@ -257,244 +261,304 @@ export const services: Service[] = [
     image: "/images/service-ev.svg",
   },
   {
-    slug: "panel-upgrades",
-    title: "Panel & Service Upgrades",
-    short: "200A and 400A upgrades built for fully electrified homes.",
+    slug: "residential",
+    title: "Residential",
+    short: "Rewiring, lighting, circuits and safe modern power for your home.",
     summary:
-      "Heat pumps, induction ranges, EVs and batteries all land on the same panel. We replace tired service equipment with capacity you will not outgrow.",
-    icon: "gauge",
+      "From a single stubborn outlet to a whole-home rewire, our licensed electricians bring older houses up to current code and make new builds effortless to live in.",
+    icon: "plug",
     category: "Electrical",
+    heroStat: { value: "4,100+", label: "homes serviced" },
+    highlights: [
+      "Whole-home rewiring and knob-and-tube replacement",
+      "Recessed, accent and landscape lighting design",
+      "Dedicated circuits for kitchens, offices and workshops",
+      "Smart switches, dimmers and home automation wiring",
+      "GFCI / AFCI protection and surge suppression",
+    ],
+    scope: [
+      {
+        title: "Diagnostics that actually find the fault",
+        body: "Thermal imaging and circuit tracing locate the real problem instead of replacing parts until something works.",
+        icon: "activity",
+      },
+      {
+        title: "Code-correct, inspection-ready work",
+        body: "Every circuit is labelled, torqued to spec and documented so your next inspection or appraisal is painless.",
+        icon: "clipboard",
+      },
+      {
+        title: "Clean, respectful installs",
+        body: "Drop cloths, boot covers and a tidy jobsite. We patch what we cut and haul away what we remove.",
+        icon: "sparkles",
+      },
+    ],
+    process: [
+      { title: "Walkthrough", body: "We map your existing circuits and listen to what is actually frustrating you." },
+      { title: "Fixed-price scope", body: "A written quote with line items — no allowances, no surprise change orders." },
+      { title: "Install", body: "Licensed electricians, permits pulled, and daily updates while we are on site." },
+      { title: "Sign-off", body: "Photo documentation, panel schedule and a 25-year workmanship warranty." },
+    ],
+    faqs: [
+      {
+        question: "How do I know if my home needs rewiring?",
+        answer:
+          "Recurring breaker trips, warm faceplates, two-prong outlets, cloth or aluminium conductors, and any panel older than 40 years are all strong signals. Our safety inspection gives you a circuit-by-circuit report so you can plan the work in stages if you prefer.",
+      },
+      {
+        question: "Do you pull permits?",
+        answer:
+          "Always. Permits and inspections are included in the quoted price for every job that requires them, and we schedule the inspection on your behalf.",
+      },
+      {
+        question: "Can you work around my family's schedule?",
+        answer:
+          "Yes. We stage rewires room by room so you keep power where you need it, and we can work evenings or weekends at no premium for planned projects.",
+      },
+    ],
+    priceFrom: "$189 service call",
+    turnaround: "Next-day booking",
+    image: "/images/service-residential.svg",
+  },
+  {
+    slug: "electric-heat-pumps",
+    title: "Electric Heat Pumps",
+    short: "Space and hot-water heat pumps that run beautifully on solar.",
+    summary:
+      "Heat pumps move heat instead of burning fuel to make it, which is why they deliver three to four units of heating for every unit of electricity — and why they pair so well with a rooftop array.",
+    icon: "thermometer",
+    category: "Heating & Cooling",
+    heroStat: { value: "3.8×", label: "typical efficiency (COP)" },
+    highlights: [
+      "Ducted and multi-zone reverse-cycle space heating",
+      "Heat pump hot water swapped for gas or resistive tanks",
+      "Cold-climate models that keep full output below freezing",
+      "Timers set to run on your cheapest or solar-covered hours",
+      "Gas decommissioning and circuit upgrades handled with it",
+    ],
+    scope: [
+      {
+        title: "Running cost, modelled",
+        body: "We show the annual cost against your current gas or resistive heating so the decision is a number, not a promise.",
+        icon: "linechart",
+      },
+      {
+        title: "Solar-aware scheduling",
+        body: "Hot water and pre-heating are timed to run while your array is producing, which is where most of the saving actually comes from.",
+        icon: "sun",
+      },
+      {
+        title: "Electrical work included",
+        body: "Dedicated circuits, isolators and any switchboard work are part of the quote — not a second contractor's problem.",
+        icon: "circuit",
+      },
+    ],
+    process: [
+      { title: "Assessment", body: "Current heating bills, hot-water usage and the building envelope are reviewed together." },
+      { title: "Proposal", body: "Equipment options with modelled running costs, rebates applied and payback shown." },
+      { title: "Changeover", body: "Old system removed, heat pump installed and commissioned, usually within a day." },
+      { title: "Tuning", body: "We revisit the schedule after the first month and adjust it against your real usage." },
+    ],
+    faqs: [
+      {
+        question: "Do heat pumps work when it is genuinely cold?",
+        answer:
+          "Yes. Cold-climate units hold rated capacity down to around -4°F and keep working below that with reduced output. We specify the model against your local design temperature, not a national average.",
+      },
+      {
+        question: "Is it worth replacing a working gas system?",
+        answer:
+          "Sometimes not yet. If your unit is young and gas is cheap where you are, we will say so. The proposal shows the crossover point so you can plan the swap for when the old system fails.",
+      },
+      {
+        question: "Will my hot water run out?",
+        answer:
+          "A correctly sized heat pump tank recovers continuously and holds a full day of usage. We size on household size and peak draw, not just tank volume.",
+      },
+    ],
+    priceFrom: "From $3,600 installed",
+    turnaround: "1–2 weeks",
+    image: "/images/service-heat-pump.svg",
+  },
+  {
+    slug: "induction-cooktop",
+    title: "Induction Cooktop",
+    short: "Induction installs with the circuit, cut-out and gas removal done.",
+    summary:
+      "Induction is faster than gas, cooler in the room and far easier to clean — but it needs a dedicated high-current circuit. We handle the whole changeover, benchtop cut-out included.",
+    icon: "cooktop",
+    category: "Electrical",
+    heroStat: { value: "90%", label: "energy into the pan" },
+    highlights: [
+      "Dedicated 32A–40A circuits sized to the appliance",
+      "Benchtop cut-out and templating for stone, timber and laminate",
+      "Gas cooktop disconnection and capping coordinated",
+      "Switchboard capacity checked before you buy the appliance",
+      "Rangehood, downlight and power point work done in the same visit",
+    ],
+    scope: [
+      {
+        title: "Checked before you buy",
+        body: "Send us the model number and we confirm the circuit, clearance and cut-out it needs — before the appliance is in your kitchen.",
+        icon: "check",
+      },
+      {
+        title: "Cabinetry treated carefully",
+        body: "Cut-outs are templated and dust-extracted on site, with the drawer clearance underneath verified against the manual.",
+        icon: "ruler",
+      },
+      {
+        title: "Gas out, safely",
+        body: "The old cooktop is disconnected and the gas point capped and tested by a licensed fitter as part of the job.",
+        icon: "shield",
+      },
+    ],
+    process: [
+      { title: "Model check", body: "Appliance specs and a photo of your switchboard tell us what the install needs." },
+      { title: "Quote", body: "Circuit, cut-out, gas capping and make-good priced as one fixed number." },
+      { title: "Install", body: "Typically half a day, including testing every zone with a pan on it." },
+      { title: "Handover", body: "Compliance certificate, circuit labelled and the old appliance taken away." },
+    ],
+    faqs: [
+      {
+        question: "Can I keep my existing pans?",
+        answer:
+          "If a magnet sticks firmly to the base, it will work. Cast iron and most stainless are fine; aluminium and copper without a magnetic base are not.",
+      },
+      {
+        question: "Do I need a switchboard upgrade?",
+        answer:
+          "Only if there is no spare capacity or space for the new circuit. We check that during the quote, and a meter box upgrade can be bundled into the same visit if one is needed.",
+      },
+      {
+        question: "Can you install a cooktop I bought myself?",
+        answer:
+          "Yes, that is the usual arrangement. We install customer-supplied appliances at the same labour rate and register the compliance paperwork either way.",
+      },
+    ],
+    priceFrom: "From $890 installed",
+    turnaround: "Next-day booking",
+    image: "/images/service-induction.svg",
+  },
+  {
+    slug: "test-and-tag",
+    title: "Test and Tag",
+    short: "Appliance testing and tagging with an audit-ready register.",
+    summary:
+      "Portable appliance testing for offices, sites, rentals and workshops — every item tested, tagged, photographed and returned to you as a register you can hand straight to an auditor or insurer.",
+    icon: "tags",
+    category: "Compliance & Safety",
+    heroStat: { value: "24 hrs", label: "register turnaround" },
+    highlights: [
+      "Earth continuity, insulation resistance and polarity testing",
+      "Durable tags with test date, next-due date and technician ID",
+      "Digital asset register with photos and serial numbers",
+      "RCD push-button and trip-time testing on the same visit",
+      "Scheduled reminders so nothing lapses between rounds",
+    ],
+    scope: [
+      {
+        title: "Everything on the register",
+        body: "Each item gets an asset ID, a result and a photo — so a failed tag can be traced to a specific machine, not a vague description.",
+        icon: "clipboard",
+      },
+      {
+        title: "Tested, not just tagged",
+        body: "Measured results are recorded against every item. A tag without a reading behind it proves nothing.",
+        icon: "scan",
+      },
+      {
+        title: "Out of your way",
+        body: "Evening, weekend and staged rounds so testing never takes a work area offline during trading hours.",
+        icon: "timer",
+      },
+    ],
+    process: [
+      { title: "Scope", body: "A quick walk or asset list gives us item counts and a fixed per-item price." },
+      { title: "Test round", body: "Items are tested, tagged and logged; failures are isolated and reported immediately." },
+      { title: "Register", body: "A digital register with results, photos and next-due dates within 24 hours." },
+      { title: "Reminders", body: "We schedule the next round and remind you before anything expires." },
+    ],
+    faqs: [
+      {
+        question: "How often does equipment need testing?",
+        answer:
+          "It depends on the environment: construction and hire equipment is typically every three months, workshops every six to twelve, and low-risk office equipment every one to five years. We set the interval per item on your register.",
+      },
+      {
+        question: "What happens to items that fail?",
+        answer:
+          "They are tagged out, isolated and listed separately with the measured result. We quote the repair if it is worth repairing and tell you plainly when it is not.",
+      },
+      {
+        question: "Do you test RCDs and switchboards too?",
+        answer:
+          "Yes. RCD push-button and trip-time testing is usually done in the same visit, and thermal imaging of distribution boards can be added to the scope.",
+      },
+    ],
+    priceFrom: "From $4.50 per item",
+    turnaround: "Booked within a week",
+    image: "/images/service-test-and-tag.svg",
+  },
+  {
+    slug: "meter-box-upgrade",
+    title: "Meter Box Upgrade",
+    short: "New enclosures, mains and switchboards for electrified homes.",
+    summary:
+      "Solar, batteries, EV chargers and heat pumps all land back at the meter box. We replace tired enclosures and undersized mains with capacity and protection you will not outgrow.",
+    icon: "gauge",
+    category: "Compliance & Safety",
     heroStat: { value: "1 day", label: "typical changeover" },
     highlights: [
-      "100A to 200A and 400A service upgrades",
-      "Federal Pacific and Zinsco panel replacement",
-      "Whole-home surge protection included",
-      "Smart panels with circuit-level monitoring",
-      "Utility coordination and meter-can replacement",
+      "Enclosure replacement with compliant clearances and access",
+      "Mains upgrades and consumer-side rewiring",
+      "RCD and surge protection fitted across every circuit",
+      "Defect notice rectification and utility coordination",
+      "Solar, battery and EV supply provisions built in from the start",
     ],
     scope: [
       {
         title: "Utility work coordinated",
-        body: "We schedule the disconnect and reconnect with your utility so the outage is measured in hours, not days.",
+        body: "We book the disconnect and reconnect so your outage is measured in hours, not days, and meet the inspector on site.",
         icon: "handshake",
       },
       {
         title: "Future-proof capacity",
-        body: "Panels are specified for the loads you will add in the next decade, with spare breaker spaces to match.",
+        body: "Boards are specified for the loads you will add in the next decade, with spare ways left free to match.",
         icon: "trendingdown",
       },
       {
         title: "Labelled and documented",
-        body: "You get a typed panel schedule, torque records and photos of every termination.",
+        body: "You get a typed circuit schedule, torque records, photos of every termination and the compliance certificate.",
         icon: "clipboard",
       },
     ],
     process: [
-      { title: "Load calc", body: "Existing and planned loads are calculated to specify the right service size." },
-      { title: "Permit & utility", body: "We file the permit and book the utility disconnect window." },
-      { title: "Changeover", body: "Old panel out, new gear in, power restored the same day in most cases." },
+      { title: "Load calc", body: "Existing and planned loads are calculated to specify the right supply size." },
+      { title: "Permit & utility", body: "We file the paperwork and book the utility disconnect window." },
+      { title: "Changeover", body: "Old board out, new gear in, power restored the same day in most cases." },
       { title: "Inspection", body: "We meet the inspector on site and handle any corrections at our cost." },
     ],
     faqs: [
       {
         question: "How long will my power be off?",
         answer:
-          "Typically six to eight hours on a standard residential changeover. We schedule early starts and can supply a generator for medical or work-from-home needs.",
+          "Typically six to eight hours on a standard residential changeover. We schedule early starts and can supply a generator where there are medical or work-from-home needs.",
       },
       {
-        question: "Do I need 400A service?",
+        question: "I have a defect notice — how fast can you act?",
         answer:
-          "Most homes do not. A 200A panel handles a heat pump, EV charger and induction range comfortably. We only recommend 400A when the load calculation genuinely demands it.",
+          "Defect rectification is prioritised. Send us a photo of the notice and the board and we will quote the same day, then book to the deadline on the notice.",
       },
       {
-        question: "Is my Federal Pacific panel really dangerous?",
+        question: "Do I need this before adding solar or an EV charger?",
         answer:
-          "FPE Stab-Lok and Zinsco panels have documented breaker failure-to-trip rates and are widely flagged by insurers. Replacement is one of the highest-value safety upgrades a home can make.",
+          "Often yes, if the board is full, has no RCD protection or the enclosure is non-compliant. Doing it first is cheaper than doing it twice — we will tell you which applies after looking at your board.",
       },
     ],
     priceFrom: "From $2,850",
     turnaround: "1–2 weeks",
-    image: "/images/service-panel.svg",
-  },
-  {
-    slug: "generators-backup-power",
-    title: "Generators & Backup Power",
-    short: "Standby generators sized, installed, permitted and serviced.",
-    summary:
-      "Natural gas and propane standby systems that start themselves within seconds of an outage and self-test every week without you thinking about it.",
-    icon: "fuel",
-    category: "Electrical",
-    heroStat: { value: "10 sec", label: "to full transfer" },
-    highlights: [
-      "10 kW to 48 kW air- and liquid-cooled standby units",
-      "Automatic transfer switches, whole-home or essential",
-      "Gas line sizing and permitting coordinated in-house",
-      "Concrete or composite pads and vibration isolation",
-      "Annual maintenance plans with priority storm response",
-    ],
-    scope: [
-      {
-        title: "Sized on real load",
-        body: "We measure starting loads on your HVAC compressors so the generator does not stall on the first hot day.",
-        icon: "activity",
-      },
-      {
-        title: "Fuel handled properly",
-        body: "Gas line sizing, pressure testing and permits are part of the scope, not a subcontractor surprise.",
-        icon: "flame",
-      },
-      {
-        title: "Maintained for life",
-        body: "Annual service plans include oil, filters, load-bank testing and priority dispatch during storm events.",
-        icon: "wrench",
-      },
-    ],
-    process: [
-      { title: "Site survey", body: "Placement, setbacks, fuel supply and transfer switch location are all confirmed." },
-      { title: "Proposal", body: "Fixed price covering unit, pad, gas, electrical, permits and commissioning." },
-      { title: "Installation", body: "Two to three days on site including gas and electrical rough-in." },
-      { title: "Commissioning", body: "Load-bank test, transfer drill and a walkthrough of the weekly self-test." },
-    ],
-    faqs: [
-      {
-        question: "Generator or battery — which should I buy?",
-        answer:
-          "Batteries are silent, maintenance-free and pair with solar, but capacity is finite. Generators run indefinitely on gas and handle heavy loads, but need fuel and servicing. Many clients pair both; we will model the trade-off for your outage history.",
-      },
-      {
-        question: "How loud is a standby generator?",
-        answer:
-          "Modern air-cooled units run around 60–67 dB at 23 feet — comparable to a central air condenser. Liquid-cooled units in acoustic enclosures are quieter still.",
-      },
-      {
-        question: "Does it need servicing?",
-        answer:
-          "Yes — annually, or every 100–200 run hours. Our maintenance plan covers it and includes a storm-season readiness check.",
-      },
-    ],
-    priceFrom: "From $8,900 installed",
-    turnaround: "4–6 weeks",
-    image: "/images/service-generator.svg",
-  },
-  {
-    slug: "commercial-industrial",
-    title: "Commercial & Industrial",
-    short: "Fit-outs, three-phase distribution and planned maintenance.",
-    summary:
-      "Tenant improvements, warehouse lighting retrofits, three-phase distribution and switchgear maintenance — delivered around your operating hours, not ours.",
-    icon: "building",
-    category: "Commercial",
-    heroStat: { value: "0 hrs", label: "unplanned downtime in 2025" },
-    highlights: [
-      "Tenant fit-outs and white-box electrical packages",
-      "Three-phase distribution, transformers and switchgear",
-      "LED retrofits with utility rebate administration",
-      "Data, security and low-voltage rough-in",
-      "Planned preventive maintenance and thermal surveys",
-    ],
-    scope: [
-      {
-        title: "Work when you're closed",
-        body: "Night and weekend crews at standard rates for scheduled work — your operation never stops.",
-        icon: "timer",
-      },
-      {
-        title: "One accountable contractor",
-        body: "Design assist, procurement, install and commissioning under a single contract and a single project manager.",
-        icon: "hardhat",
-      },
-      {
-        title: "Documented for facilities",
-        body: "As-builts, panel schedules, arc-flash labelling and O&M manuals delivered at handover.",
-        icon: "clipboard",
-      },
-    ],
-    process: [
-      { title: "Scope & design assist", body: "We review drawings early and flag constructability issues before they cost money." },
-      { title: "Programme", body: "A sequenced schedule tied to your other trades and your trading hours." },
-      { title: "Delivery", body: "Dedicated PM, weekly reporting and a fixed change-order process." },
-      { title: "Handover", body: "Commissioning records, as-builts and an optional maintenance agreement." },
-    ],
-    faqs: [
-      {
-        question: "Do you carry commercial insurance and bonding?",
-        answer:
-          "Yes — $5M general liability, full workers' compensation and bonding capacity to $2M per project. Certificates are issued on request within one business day.",
-      },
-      {
-        question: "Can you handle multi-site rollouts?",
-        answer:
-          "We deliver standardised scopes across multi-site portfolios with consistent documentation and a single point of contact for the whole program.",
-      },
-      {
-        question: "What does a maintenance agreement cover?",
-        answer:
-          "Scheduled thermal imaging of distribution equipment, torque verification, emergency lighting testing, and priority response with agreed SLAs.",
-      },
-    ],
-    priceFrom: "Tendered per project",
-    turnaround: "Programme-driven",
-    image: "/images/service-commercial.svg",
-  },
-  {
-    slug: "safety-inspections",
-    title: "Safety Inspections & Testing",
-    short: "Thermal scans, compliance reports and prioritised remediation.",
-    summary:
-      "A clear, photographed report on the true condition of your electrical system — with findings ranked by risk so you can spend on what actually matters.",
-    icon: "shield",
-    category: "Electrical",
-    heroStat: { value: "62 pt", label: "inspection checklist" },
-    highlights: [
-      "Infrared thermal imaging of panels and distribution",
-      "Insulation resistance and earth continuity testing",
-      "Pre-purchase and pre-listing property reports",
-      "Landlord and short-term-rental compliance checks",
-      "Risk-ranked remediation plan with fixed pricing",
-    ],
-    scope: [
-      {
-        title: "Findings you can act on",
-        body: "Every issue is photographed, graded critical / important / monitor, and priced so nothing is ambiguous.",
-        icon: "clipboard",
-      },
-      {
-        title: "Infrared, not guesswork",
-        body: "Thermal scanning under load reveals loose terminations and overloaded circuits before they start a fire.",
-        icon: "activity",
-      },
-      {
-        title: "Insurance-ready documentation",
-        body: "Reports are formatted for insurers, lenders and property managers, with test results attached.",
-        icon: "badge",
-      },
-    ],
-    process: [
-      { title: "Book", body: "Two-hour appointment windows, including evenings for tenanted properties." },
-      { title: "Inspect", body: "A 62-point checklist covering service, panels, circuits, bonding and devices." },
-      { title: "Report", body: "PDF report with photos, thermal images and risk grading within 24 hours." },
-      { title: "Remediate", body: "Fixed-price options for each finding — you choose what proceeds and when." },
-    ],
-    faqs: [
-      {
-        question: "How often should a home be inspected?",
-        answer:
-          "Every ten years for a modern home, every five for anything built before 1990, and always before purchase or after a major renovation.",
-      },
-      {
-        question: "Do you fix what you find?",
-        answer:
-          "We can, but there is no obligation. The report is yours to take to any contractor — findings are priced so you can compare fairly.",
-      },
-      {
-        question: "How long does an inspection take?",
-        answer:
-          "Around two hours for a typical single-family home. Larger properties and small commercial sites take half a day.",
-      },
-    ],
-    priceFrom: "From $349",
-    turnaround: "Report in 24 hrs",
-    image: "/images/service-inspection.svg",
+    image: "/images/service-meter-box.svg",
   },
 ];
 
@@ -506,5 +570,6 @@ export const serviceCategories = [
   "All",
   "Electrical",
   "Solar & Storage",
-  "Commercial",
+  "Heating & Cooling",
+  "Compliance & Safety",
 ] as const;

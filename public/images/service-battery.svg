@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
   <defs>
-    <linearGradient id="bg-i2" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bg-i1" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0b2a6f"/>
       <stop offset="55%" stop-color="#002868"/>
       <stop offset="100%" stop-color="#00102e"/>
     </linearGradient>
-    <radialGradient id="glow-i2" cx="0.25" cy="0.2" r="0.75">
+    <radialGradient id="glow-i1" cx="0.25" cy="0.2" r="0.75">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid-i2" width="60" height="60" patternUnits="userSpaceOnUse">
+    <pattern id="grid-i1" width="60" height="60" patternUnits="userSpaceOnUse">
       <path d="M60 0 H0 V60" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5"/>
     </pattern>
-    <filter id="soft-i2" x="-30%" y="-30%" width="160%" height="160%">
+    <filter id="soft-i1" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="60"/>
     </filter>
   </defs>
 
-  <rect width="1200" height="900" fill="url(#bg-i2)"/>
-  <rect width="1200" height="900" fill="url(#grid-i2)"/>
-  <circle cx="180" cy="140" r="240" fill="#ffffff" fill-opacity="0.14" filter="url(#soft-i2)"/>
-  <circle cx="1060" cy="800" r="220" fill="#ffffff" fill-opacity="0.1" filter="url(#soft-i2)"/>
+  <rect width="1200" height="900" fill="url(#bg-i1)"/>
+  <rect width="1200" height="900" fill="url(#grid-i1)"/>
+  <circle cx="180" cy="140" r="240" fill="#ffffff" fill-opacity="0.14" filter="url(#soft-i1)"/>
+  <circle cx="1060" cy="800" r="220" fill="#ffffff" fill-opacity="0.1" filter="url(#soft-i1)"/>
   <g><rect x="360" y="250" width="480" height="104" rx="22" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/><rect x="400" y="288" width="120" height="28" rx="14" fill="rgba(255,255,255,0.75)"/><circle cx="800" cy="302" r="12" fill="rgba(255,255,255,0.8)"/><rect x="360" y="380" width="480" height="104" rx="22" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/><rect x="400" y="418" width="210" height="28" rx="14" fill="rgba(255,255,255,0.75)"/><circle cx="800" cy="432" r="12" fill="rgba(255,255,255,0.8)"/><rect x="360" y="510" width="480" height="104" rx="22" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/><rect x="400" y="548" width="300" height="28" rx="14" fill="rgba(255,255,255,0.75)"/><circle cx="800" cy="562" r="12" fill="rgba(255,255,255,0.8)"/><rect x="360" y="640" width="480" height="104" rx="22" fill="rgba(255,255,255,0.34)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/><rect x="400" y="678" width="390" height="28" rx="14" fill="rgba(255,255,255,0.75)"/><circle cx="800" cy="692" r="12" fill="rgba(255,255,255,0.8)"/></g>
-  <rect width="1200" height="900" fill="url(#glow-i2)"/>
+  <rect width="1200" height="900" fill="url(#glow-i1)"/>
 </svg>

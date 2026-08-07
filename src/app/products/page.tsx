@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Container, SectionHeading } from "@/components/ui/Section";
@@ -13,7 +15,7 @@ import { getProductCatalogue, productCategories } from "@/lib/data/products";
 export const metadata: Metadata = {
   title: "Equipment We Install",
   description:
-    "Tier-1 solar panels, hybrid inverters, home batteries, EV chargers, heat pumps and smart switchgear — supplied and installed by licensed electricians in Central Texas.",
+    "Tier-1 solar panels, hybrid inverters, EV chargers, home batteries, heat pumps, ceiling vacuum removal and ceiling insulation — supplied and installed by licensed electricians in Central Texas.",
   alternates: { canonical: "/products" },
 };
 
@@ -42,8 +44,8 @@ export default async function ProductsPage({ searchParams }: Props) {
         description="We are brand-agnostic on purpose — but not indifferent. Everything listed here has earned its place through field failure rates, warranty responsiveness and how it behaves in 105°F Texas summers."
         crumbs={[{ label: "Products" }]}
         stats={[
-          { value: "6", label: "Categories" },
-          { value: "18", label: "Products stocked" },
+          { value: "7", label: "Categories" },
+          { value: "21", label: "Products stocked" },
           { value: "Tier 1", label: "Modules only" },
           { value: "In-house", label: "Warranty claims" },
         ]}
@@ -54,7 +56,7 @@ export default async function ProductsPage({ searchParams }: Props) {
         <Container>
           <SectionHeading
             eyebrow="Browse"
-            title="Six categories, one integrated system"
+            title="Seven categories, one integrated system"
             description="Mixing brands is fine — mixing incompatible brands is not. We only quote combinations we have commissioned and monitored ourselves."
           />
 
@@ -62,17 +64,35 @@ export default async function ProductsPage({ searchParams }: Props) {
             {productCategories.map((item) => {
               return (
                 <StaggerItem key={item.slug} className="h-full">
-                  <article className="group h-full rounded-3xl border border-ink-100 bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition-all duration-500 group-hover:bg-brand-600 group-hover:text-white group-hover:ring-brand-600">
-                      <Icon name={item.icon} aria-hidden className="size-5" />
-                    </span>
-                    <h3 className="mt-5 font-display text-base font-bold text-ink-950">
-                      {item.label}
-                    </h3>
-                    <p className="mt-2 text-[0.875rem] leading-relaxed text-ink-600">
-                      {item.blurb}
-                    </p>
-                  </article>
+                  <Link
+                    href={`/products?category=${item.slug}#catalogue`}
+                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-ink-100 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift"
+                  >
+                    <div className="relative isolate aspect-video overflow-hidden bg-brand-950">
+                      <Image
+                        src={item.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div
+                        aria-hidden
+                        className="absolute inset-0 bg-linear-to-t from-brand-950/70 via-brand-950/10 to-transparent"
+                      />
+                      <span className="absolute left-5 top-5 grid size-11 place-items-center rounded-2xl bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors duration-500 group-hover:bg-brand-600 group-hover:ring-brand-500">
+                        <Icon name={item.icon} aria-hidden className="size-5" />
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="font-display text-base font-bold text-ink-950">
+                        {item.label}
+                      </h3>
+                      <p className="mt-2 text-[0.875rem] leading-relaxed text-ink-600">
+                        {item.blurb}
+                      </p>
+                    </div>
+                  </Link>
                 </StaggerItem>
               );
             })}

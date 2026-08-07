@@ -4,6 +4,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Counter } from "@/components/ui/Counter";
 import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
+import { ProductShowcase } from "@/components/products/ProductShowcase";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
@@ -56,6 +57,18 @@ export default function ProjectsPage() {
           </dl>
 
           <div className="mt-16">
+            <SectionHeading
+              align="left"
+              eyebrow="Equipment"
+              title="The kit behind every project"
+              description="Every category we design, supply and install. Pick one to see it — and the exact hardware we fit."
+            />
+            <div className="mt-12">
+              <ProductShowcase />
+            </div>
+          </div>
+
+          <div className="mt-20">
             <SectionHeading
               align="left"
               eyebrow="Case studies"

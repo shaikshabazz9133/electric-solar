@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
   <defs>
-    <linearGradient id="bg-i8" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="bg-i30" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#3566f4"/>
       <stop offset="55%" stop-color="#1834c4"/>
       <stop offset="100%" stop-color="#001740"/>
     </linearGradient>
-    <radialGradient id="glow-i8" cx="0.25" cy="0.2" r="0.75">
+    <radialGradient id="glow-i30" cx="0.25" cy="0.2" r="0.75">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="grid-i8" width="60" height="60" patternUnits="userSpaceOnUse">
+    <pattern id="grid-i30" width="60" height="60" patternUnits="userSpaceOnUse">
       <path d="M60 0 H0 V60" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1.5"/>
     </pattern>
-    <filter id="soft-i8" x="-30%" y="-30%" width="160%" height="160%">
+    <filter id="soft-i30" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="60"/>
     </filter>
   </defs>
 
-  <rect width="1200" height="900" fill="url(#bg-i8)"/>
-  <rect width="1200" height="900" fill="url(#grid-i8)"/>
-  <circle cx="180" cy="140" r="240" fill="#ffffff" fill-opacity="0.14" filter="url(#soft-i8)"/>
-  <circle cx="1060" cy="800" r="220" fill="#ffffff" fill-opacity="0.1" filter="url(#soft-i8)"/>
+  <rect width="1200" height="900" fill="url(#bg-i30)"/>
+  <rect width="1200" height="900" fill="url(#grid-i30)"/>
+  <circle cx="180" cy="140" r="240" fill="#ffffff" fill-opacity="0.14" filter="url(#soft-i30)"/>
+  <circle cx="1060" cy="800" r="220" fill="#ffffff" fill-opacity="0.1" filter="url(#soft-i30)"/>
   <g><path d="M120 380 l180 -120 l86 46 l-180 120 Z" fill="rgba(255,255,255,0.50)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M180 340 l180 -120" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M310 380 l180 -120 l86 46 l-180 120 Z" fill="rgba(255,255,255,0.50)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M370 340 l180 -120" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M500 380 l180 -120 l86 46 l-180 120 Z" fill="rgba(255,255,255,0.50)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M560 340 l180 -120" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M690 380 l180 -120 l86 46 l-180 120 Z" fill="rgba(255,255,255,0.50)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M750 340 l180 -120" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M880 380 l180 -120 l86 46 l-180 120 Z" fill="rgba(255,255,255,0.50)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M940 340 l180 -120" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M146 510 l180 -102 l86 46 l-180 102 Z" fill="rgba(255,255,255,0.42)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M206 470 l180 -102" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M336 510 l180 -102 l86 46 l-180 102 Z" fill="rgba(255,255,255,0.42)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M396 470 l180 -102" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M526 510 l180 -102 l86 46 l-180 102 Z" fill="rgba(255,255,255,0.42)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M586 470 l180 -102" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M716 510 l180 -102 l86 46 l-180 102 Z" fill="rgba(255,255,255,0.42)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M776 470 l180 -102" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M906 510 l180 -102 l86 46 l-180 102 Z" fill="rgba(255,255,255,0.42)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M966 470 l180 -102" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M172 640 l180 -84 l86 46 l-180 84 Z" fill="rgba(255,255,255,0.34)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M232 600 l180 -84" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M362 640 l180 -84 l86 46 l-180 84 Z" fill="rgba(255,255,255,0.34)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M422 600 l180 -84" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M552 640 l180 -84 l86 46 l-180 84 Z" fill="rgba(255,255,255,0.34)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M612 600 l180 -84" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M742 640 l180 -84 l86 46 l-180 84 Z" fill="rgba(255,255,255,0.34)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M802 600 l180 -84" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M932 640 l180 -84 l86 46 l-180 84 Z" fill="rgba(255,255,255,0.34)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M992 600 l180 -84" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M198 770 l180 -66 l86 46 l-180 66 Z" fill="rgba(255,255,255,0.26)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M258 730 l180 -66" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M388 770 l180 -66 l86 46 l-180 66 Z" fill="rgba(255,255,255,0.26)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M448 730 l180 -66" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M578 770 l180 -66 l86 46 l-180 66 Z" fill="rgba(255,255,255,0.26)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M638 730 l180 -66" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M768 770 l180 -66 l86 46 l-180 66 Z" fill="rgba(255,255,255,0.26)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M828 730 l180 -66" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/><path d="M958 770 l180 -66 l86 46 l-180 66 Z" fill="rgba(255,255,255,0.26)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/><path d="M1018 730 l180 -66" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/></g>
-  <rect width="1200" height="900" fill="url(#glow-i8)"/>
+  <rect width="1200" height="900" fill="url(#glow-i30)"/>
 </svg>
