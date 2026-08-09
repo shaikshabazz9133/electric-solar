@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img">
+  <defs>
+    <linearGradient id="hero-sky" x1="0" y1="1" x2="0.85" y2="0">
+      <stop offset="0%" stop-color="#00102e"/>
+      <stop offset="42%" stop-color="#001740"/>
+      <stop offset="72%" stop-color="#0b2a6f"/>
+      <stop offset="100%" stop-color="#1f45e5"/>
+    </linearGradient>
+    <radialGradient id="hero-sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#dbe7ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5c8efc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero-ridge-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b2a6f"/>
+      <stop offset="100%" stop-color="#001740"/>
+    </linearGradient>
+    <linearGradient id="hero-ridge-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#001740"/>
+      <stop offset="100%" stop-color="#00102e"/>
+    </linearGradient>
+    <pattern id="hero-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0 H0 V80" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#hero-sky)"/>
+  <rect width="1920" height="1080" fill="url(#hero-grid)"/>
+
+  
+  <circle cx="1560" cy="250" r="470" fill="url(#hero-sun)"/>
+  <circle cx="1560" cy="250" r="86" fill="#ffffff" fill-opacity="0.55"/>
+
+  <!-- Ridges -->
+  <path d="M0 690 C 320 596, 560 700, 880 654 C 1220 604, 1520 690, 1920 620 L1920 1080 L0 1080 Z" fill="url(#hero-ridge-a)" fill-opacity="0.85"/>
+  <path d="M0 812 C 380 742, 700 830, 1040 786 C 1400 738, 1640 812, 1920 764 L1920 1080 L0 1080 Z" fill="url(#hero-ridge-b)"/>
+
+  <path d="M700 980 H960 l80 -80 H1200" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 18"/>
+  <circle cx="700" cy="980" r="9" fill="rgba(255,255,255,0.5)"/>
+  <circle cx="1040" cy="900" r="11" fill="rgba(255,255,255,0.6)"/><g transform="translate(1020 452) skewY(-8)"><rect x="0" y="0" width="660" height="146" rx="30" fill="rgba(255,255,255,0.30)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/><path d="M40 40 h580" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/><rect x="40" y="62" width="250" height="38" rx="19" fill="rgba(255,255,255,0.80)"/><circle cx="600" cy="81" r="13" fill="rgba(255,255,255,0.85)"/><rect x="0" y="172" width="660" height="146" rx="30" fill="rgba(255,255,255,0.23)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/><path d="M40 212 h580" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/><rect x="40" y="234" width="400" height="38" rx="19" fill="rgba(255,255,255,0.62)"/><circle cx="600" cy="253" r="13" fill="rgba(255,255,255,0.85)"/><rect x="0" y="344" width="660" height="146" rx="30" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.34)" stroke-width="2"/><path d="M40 384 h580" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/><rect x="40" y="406" width="550" height="38" rx="19" fill="rgba(255,255,255,0.44)"/><circle cx="600" cy="425" r="13" fill="rgba(255,255,255,0.85)"/></g><g transform="translate(1320 907) scale(280 280)" stroke="rgba(0,9,26,0.94)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 -0.46 L0.02 -0.8" stroke-width="0.115"/>
+    <path d="M0 -0.46 L-0.06 -0.23 L-0.09 0" stroke-width="0.082"/><path d="M0 -0.46 L0.08 -0.24 L0.10 0" stroke-width="0.082"/>
+    <path d="M0.02 -0.77 L0.16 -0.86 L0.23 -1.0" stroke-width="0.066"/><path d="M0.02 -0.77 L0.11 -0.63 L0.06 -0.48" stroke-width="0.066"/>
+    <circle cx="0.045" cy="-0.885" r="0.072" fill="rgba(0,9,26,0.94)" stroke="none"/>
+    <path d="M-0.040999999999999995 -0.907 q0.086 -0.135 0.172 0 z" fill="rgba(0,9,26,0.94)" stroke="none"/>
+    <path d="M-0.026999999999999996 -0.913 h0.196" stroke-width="0.026"/>
+  </g>
+  <g transform="translate(1730 861) scale(-265 265)" stroke="rgba(0,9,26,0.94)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 -0.46 L0.03 -0.8" stroke-width="0.115"/>
+    <path d="M0 -0.46 L-0.05 -0.23 L-0.09 0" stroke-width="0.082"/><path d="M0 -0.46 L0.09 -0.24 L0.12 0" stroke-width="0.082"/>
+    <path d="M0.03 -0.77 L0.18 -0.73 L0.33 -0.70" stroke-width="0.066"/><path d="M0.03 -0.77 L0.13 -0.64 L0.04 -0.55" stroke-width="0.066"/>
+    <circle cx="0.055" cy="-0.885" r="0.072" fill="rgba(0,9,26,0.94)" stroke="none"/>
+    <path d="M-0.030999999999999993 -0.907 q0.086 -0.135 0.172 0 z" fill="rgba(0,9,26,0.94)" stroke="none"/>
+    <path d="M-0.016999999999999994 -0.913 h0.196" stroke-width="0.026"/>
+  </g>
+</svg>

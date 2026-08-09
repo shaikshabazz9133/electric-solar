@@ -419,17 +419,134 @@ const motifs = {
 
 /* --------------------------- hero artwork -------------------------------- */
 
-/**
- * Wide cinematic scene for the homepage banner: low sun over layered ridges
- * with a tilted array running off the right edge. Composed so the left third
- * stays quiet — that is where the headline sits.
- */
-function renderHero() {
-  const w = 1920;
-  const h = 1080;
+const HERO_W = 1920;
+const HERO_H = 1080;
 
-  // Tilted array. skewY on the group keeps every panel on the same plane, so
-  // the rows read as one surface rather than a scatter of shapes.
+/* ------------------------------- crew ------------------------------------ */
+
+/**
+ * The banner scenes are shot into the light, so the crew reads as silhouettes:
+ * near-black, no facial detail, all of the character carried by the pose. That
+ * is also what keeps them cheap — a worker is a dozen round-capped strokes.
+ */
+const CREW_INK = "rgba(0,9,26,0.94)";
+
+/**
+ * Poses are authored in a normalised space — x across the body, y running from
+ * 0 at the feet to -1 at the top of the head — so one pose can be dropped into
+ * any scene at any size. Every figure faces right; `flip` mirrors it.
+ */
+const poses = {
+  /** Both arms out at chest height, taking one edge of a panel. */
+  carry: {
+    hips: -0.46,
+    neck: [0.02, -0.8],
+    head: [0.035, -0.885],
+    legs: ["M0 -0.46 L-0.055 -0.235 L-0.08 0", "M0 -0.46 L0.075 -0.24 L0.10 0"],
+    arms: ["M0.02 -0.77 L0.14 -0.74 L0.28 -0.78", "M0.02 -0.77 L0.16 -0.70 L0.30 -0.75"],
+  },
+  /** One arm up into the work, the other hanging. */
+  reach: {
+    hips: -0.46,
+    neck: [0.02, -0.8],
+    head: [0.045, -0.885],
+    legs: ["M0 -0.46 L-0.06 -0.23 L-0.09 0", "M0 -0.46 L0.08 -0.24 L0.10 0"],
+    arms: ["M0.02 -0.77 L0.16 -0.86 L0.23 -1.0", "M0.02 -0.77 L0.11 -0.63 L0.06 -0.48"],
+  },
+  /** One arm extended forward, the other resting on the hip. */
+  plug: {
+    hips: -0.46,
+    neck: [0.03, -0.8],
+    head: [0.055, -0.885],
+    legs: ["M0 -0.46 L-0.05 -0.23 L-0.09 0", "M0 -0.46 L0.09 -0.24 L0.12 0"],
+    arms: ["M0.03 -0.77 L0.18 -0.73 L0.33 -0.70", "M0.03 -0.77 L0.13 -0.64 L0.04 -0.55"],
+  },
+  /** Down on one knee, both hands in the work. */
+  kneel: {
+    hips: -0.36,
+    neck: [0.05, -0.7],
+    head: [0.08, -0.785],
+    legs: ["M0 -0.36 L-0.13 -0.05 L-0.31 -0.02", "M0 -0.36 L0.19 -0.33 L0.21 -0.02"],
+    arms: ["M0.05 -0.67 L0.19 -0.57 L0.32 -0.51", "M0.05 -0.67 L0.15 -0.53 L0.26 -0.46"],
+  },
+};
+
+/** `x`/`y` place the figure by its feet; `height` is head-to-heel. */
+function figure({ x, y, height, pose, flip = false }) {
+  const shape = poses[pose];
+  const [hx, hy] = shape.head;
+  const [nx, ny] = shape.neck;
+
+  return `<g transform="translate(${x} ${y}) scale(${flip ? -height : height} ${height})" stroke="${CREW_INK}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 ${shape.hips} L${nx} ${ny}" stroke-width="0.115"/>
+    ${shape.legs.map((d) => `<path d="${d}" stroke-width="0.082"/>`).join("")}
+    ${shape.arms.map((d) => `<path d="${d}" stroke-width="0.066"/>`).join("")}
+    <circle cx="${hx}" cy="${hy}" r="0.072" fill="${CREW_INK}" stroke="none"/>
+    <path d="M${hx - 0.086} ${hy - 0.022} q0.086 -0.135 0.172 0 z" fill="${CREW_INK}" stroke="none"/>
+    <path d="M${hx - 0.072} ${hy - 0.028} h0.196" stroke-width="0.026"/>
+  </g>`;
+}
+
+/**
+ * Wide cinematic banner for the homepage carousel.
+ *
+ * Every slide shares the same sky, ridge line and grid, so the four scenes read
+ * as one place photographed four ways rather than four unrelated pictures; only
+ * the light position and the foreground subject change. The left third stays
+ * quiet in all of them — that is where the headline sits, and the carousel
+ * renders these with `object-right`, so the subject survives a narrow viewport.
+ *
+ * `behind` is painted under the light source, `front` over the ridges.
+ */
+function renderHero({ sky, light, behind = "", front }) {
+  const [dusk, deep, mid, top] = sky;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${HERO_W} ${HERO_H}" width="${HERO_W}" height="${HERO_H}" role="img">
+  <defs>
+    <linearGradient id="hero-sky" x1="0" y1="1" x2="0.85" y2="0">
+      <stop offset="0%" stop-color="${dusk}"/>
+      <stop offset="42%" stop-color="${deep}"/>
+      <stop offset="72%" stop-color="${mid}"/>
+      <stop offset="100%" stop-color="${top}"/>
+    </linearGradient>
+    <radialGradient id="hero-sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#dbe7ff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5c8efc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero-ridge-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b2a6f"/>
+      <stop offset="100%" stop-color="#001740"/>
+    </linearGradient>
+    <linearGradient id="hero-ridge-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#001740"/>
+      <stop offset="100%" stop-color="#00102e"/>
+    </linearGradient>
+    <pattern id="hero-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0 H0 V80" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="${HERO_W}" height="${HERO_H}" fill="url(#hero-sky)"/>
+  <rect width="${HERO_W}" height="${HERO_H}" fill="url(#hero-grid)"/>
+
+  ${behind}
+  <circle cx="${light.x}" cy="${light.y}" r="${light.r}" fill="url(#hero-sun)"/>
+  <circle cx="${light.x}" cy="${light.y}" r="${light.core}" fill="#ffffff" fill-opacity="${light.coreOpacity}"/>
+
+  <!-- Ridges -->
+  <path d="M0 690 C 320 596, 560 700, 880 654 C 1220 604, 1520 690, 1920 620 L1920 1080 L0 1080 Z" fill="url(#hero-ridge-a)" fill-opacity="0.85"/>
+  <path d="M0 812 C 380 742, 700 830, 1040 786 C 1400 738, 1640 812, 1920 764 L1920 1080 L0 1080 Z" fill="url(#hero-ridge-b)"/>
+
+  ${front}
+</svg>
+`;
+}
+
+/** Slide 1 — low sun over the ridges, tilted array running off the right edge. */
+function heroSolarScene() {
+  // skewY on the group keeps every panel on the same plane, so the rows read as
+  // one surface rather than a scatter of shapes.
   const panels = [];
   for (let row = 0; row < 5; row += 1) {
     for (let col = 0; col < 9; col += 1) {
@@ -456,47 +573,154 @@ function renderHero() {
     );
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img">
-  <defs>
-    <linearGradient id="hero-sky" x1="0" y1="1" x2="0.85" y2="0">
-      <stop offset="0%" stop-color="#00102e"/>
-      <stop offset="42%" stop-color="#001740"/>
-      <stop offset="72%" stop-color="#162c95"/>
-      <stop offset="100%" stop-color="#3566f4"/>
-    </linearGradient>
-    <radialGradient id="hero-sun" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="45%" stop-color="#dbe7ff" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#5c8efc" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="hero-ridge-a" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0b2a6f"/>
-      <stop offset="100%" stop-color="#001740"/>
-    </linearGradient>
-    <linearGradient id="hero-ridge-b" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#001740"/>
-      <stop offset="100%" stop-color="#00102e"/>
-    </linearGradient>
-    <pattern id="hero-grid" width="80" height="80" patternUnits="userSpaceOnUse">
-      <path d="M80 0 H0 V80" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1.5"/>
-    </pattern>
-  </defs>
+  // Two of the crew setting a module, stood on the array plane and lit from
+  // behind by the sun. The module they are carrying spans their leading hands.
+  const crew = `${figure({ x: 1360, y: 649, height: 165, pose: "carry" })}
+  ${figure({ x: 1610, y: 614, height: 165, pose: "carry", flip: true })}
+  <path d="M1393 530 L1577 488 L1583 513 L1399 555 Z" fill="${CREW_INK}"/>`;
 
-  <rect width="${w}" height="${h}" fill="url(#hero-sky)"/>
-  <rect width="${w}" height="${h}" fill="url(#hero-grid)"/>
-
-  <g>${rays.join("")}</g>
-  <circle cx="1430" cy="300" r="520" fill="url(#hero-sun)"/>
-  <circle cx="1430" cy="300" r="118" fill="#ffffff" fill-opacity="0.85"/>
-
-  <!-- Ridges -->
-  <path d="M0 690 C 320 596, 560 700, 880 654 C 1220 604, 1520 690, 1920 620 L1920 1080 L0 1080 Z" fill="url(#hero-ridge-a)" fill-opacity="0.85"/>
-  <path d="M0 812 C 380 742, 700 830, 1040 786 C 1400 738, 1640 812, 1920 764 L1920 1080 L0 1080 Z" fill="url(#hero-ridge-b)"/>
-
-  <g transform="translate(742 706) skewY(-8)">${panels.join("")}</g>
-</svg>
-`;
+  return {
+    sky: ["#00102e", "#001740", "#162c95", "#3566f4"],
+    light: { x: 1430, y: 300, r: 520, core: 118, coreOpacity: 0.85 },
+    behind: `<g>${rays.join("")}</g>`,
+    front: `<g transform="translate(742 706) skewY(-8)">${panels.join("")}</g>${crew}`,
+  };
 }
+
+/** Slide 2 — a stack of battery cabinets charging off a feed from the left. */
+function heroStorageScene() {
+  const modules = [];
+  for (let index = 0; index < 3; index += 1) {
+    const y = index * 172;
+    modules.push(
+      `<rect x="0" y="${y}" width="660" height="146" rx="30" fill="rgba(255,255,255,${(
+        0.3 -
+        index * 0.07
+      ).toFixed(2)})" stroke="rgba(255,255,255,0.34)" stroke-width="2"/>`,
+      `<path d="M40 ${y + 40} h580" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>`,
+      `<rect x="40" y="${y + 62}" width="${250 + index * 150}" height="38" rx="19" fill="rgba(255,255,255,${(
+        0.8 -
+        index * 0.18
+      ).toFixed(2)})"/>`,
+      `<circle cx="600" cy="${y + 81}" r="13" fill="rgba(255,255,255,0.85)"/>`,
+    );
+  }
+
+  // Current arriving from the left, stepping up into the bottom cabinet.
+  const feed = `<path d="M700 980 H960 l80 -80 H1200" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="26 18"/>
+  <circle cx="700" cy="980" r="9" fill="rgba(255,255,255,0.5)"/>
+  <circle cx="1040" cy="900" r="11" fill="rgba(255,255,255,0.6)"/>`;
+
+  // Two techs working the stack from either end. They are sized so their heads
+  // and shoulders sit against the glow rather than the dark ridge below it.
+  const crew = `${figure({ x: 1320, y: 907, height: 280, pose: "reach" })}
+  ${figure({ x: 1730, y: 861, height: 265, pose: "plug", flip: true })}`;
+
+  return {
+    sky: ["#00102e", "#001740", "#0b2a6f", "#1f45e5"],
+    light: { x: 1560, y: 250, r: 470, core: 86, coreOpacity: 0.55 },
+    front: `${feed}<g transform="translate(1020 452) skewY(-8)">${modules.join("")}</g>${crew}`,
+  };
+}
+
+/** Slide 3 — charging pedestal with a slack cable and pulse rings. */
+function heroEvScene() {
+  const rings = [];
+  for (let index = 0; index < 4; index += 1) {
+    rings.push(
+      `<circle cx="1330" cy="640" r="${180 + index * 132}" fill="none" stroke="rgba(255,255,255,${(
+        0.22 -
+        index * 0.045
+      ).toFixed(2)})" stroke-width="3" stroke-dasharray="${index % 2 ? "20 22" : "0"}"/>`,
+    );
+  }
+
+  // Bolt is authored on the 1200×900 canvas, then scaled onto the screen.
+  const bolt = `<g transform="translate(1299 494) scale(0.22) translate(-470 -210)"><path d="M640 210 L470 500 h130 l-60 260 L790 430 H650 l60 -220 Z" fill="rgba(255,255,255,0.92)"/></g>`;
+
+  const pedestal = `<rect x="1200" y="430" width="268" height="470" rx="52" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.42)" stroke-width="3"/>
+  <rect x="1240" y="478" width="188" height="150" rx="26" fill="rgba(255,255,255,0.24)"/>
+  ${bolt}
+  <rect x="1244" y="672" width="180" height="14" rx="7" fill="rgba(255,255,255,0.4)"/>
+  <rect x="1244" y="706" width="118" height="14" rx="7" fill="rgba(255,255,255,0.26)"/>`;
+
+  const cable = `<path d="M1204 782 C 1080 884, 1006 700, 900 832 C 842 902, 806 962, 812 1012" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="812" cy="1016" r="26" fill="rgba(255,255,255,0.85)"/>`;
+
+  // Installer commissioning the unit, apprentice down at the conduit entry.
+  const crew = `${figure({ x: 1569, y: 880, height: 280, pose: "plug", flip: true })}
+  ${figure({ x: 1330, y: 916, height: 270, pose: "kneel", flip: true })}`;
+
+  return {
+    sky: ["#00102e", "#001740", "#1834c4", "#5c8efc"],
+    light: { x: 1330, y: 300, r: 520, core: 96, coreOpacity: 0.7 },
+    front: `<g>${rings.join("")}</g>${cable}${pedestal}${crew}`,
+  };
+}
+
+/** Slide 4 — switchboard fed by circuit traces running in from the left. */
+function heroPanelScene() {
+  const board = [
+    `<rect x="1150" y="300" width="620" height="600" rx="46" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.42)" stroke-width="4"/>`,
+    `<rect x="1194" y="344" width="532" height="112" rx="22" fill="rgba(255,255,255,0.18)"/>`,
+    `<circle cx="1262" cy="400" r="36" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="6"/>`,
+    `<path d="M1262 400 L1288 374" stroke="rgba(255,255,255,0.9)" stroke-width="7" stroke-linecap="round"/>`,
+  ];
+  for (let index = 0; index < 4; index += 1) {
+    board.push(
+      `<rect x="${1338 + index * 84}" y="372" width="56" height="60" rx="12" fill="rgba(255,255,255,${(
+        0.32 +
+        index * 0.1
+      ).toFixed(2)})"/>`,
+    );
+  }
+  for (let row = 0; row < 3; row += 1) {
+    for (let col = 0; col < 5; col += 1) {
+      const x = 1200 + col * 106;
+      const y = 500 + row * 132;
+      const toggle = (row + col) % 2 ? 22 : 62;
+      board.push(
+        `<rect x="${x}" y="${y}" width="70" height="112" rx="16" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.38)" stroke-width="2"/>`,
+        `<rect x="${x + 16}" y="${y + toggle}" width="38" height="30" rx="9" fill="rgba(255,255,255,0.85)"/>`,
+      );
+    }
+  }
+
+  // Feeds arriving from the left. The runs are staggered so the 45° elbows land
+  // at three different heights on the board instead of stacking up.
+  const traces = [];
+  [
+    [760, 420, 180, -90],
+    [700, 600, 240, 90],
+    [820, 900, 140, -90],
+  ].forEach(([x, y, run, step], index) => {
+    traces.push(
+      `<path d="M${x} ${y} h${run} l90 ${step} H1150" fill="none" stroke="rgba(255,255,255,${(
+        0.3 -
+        index * 0.06
+      ).toFixed(2)})" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<circle cx="${x}" cy="${y}" r="8" fill="rgba(255,255,255,0.45)"/>`,
+      `<circle cx="${x + run + 90}" cy="${y + step}" r="11" fill="rgba(255,255,255,0.55)"/>`,
+    );
+  });
+
+  // Two electricians working the board from either side.
+  const crew = `${figure({ x: 1284, y: 946, height: 285, pose: "reach" })}
+  ${figure({ x: 1740, y: 940, height: 270, pose: "plug", flip: true })}`;
+
+  return {
+    sky: ["#00102e", "#001740", "#162c95", "#1f45e5"],
+    light: { x: 1600, y: 220, r: 430, core: 72, coreOpacity: 0.5 },
+    front: `${traces.join("")}${board.join("")}${crew}`,
+  };
+}
+
+const heroScenes = {
+  "hero-solar.svg": heroSolarScene,
+  "hero-storage.svg": heroStorageScene,
+  "hero-ev.svg": heroEvScene,
+  "hero-panel.svg": heroPanelScene,
+};
 
 /* ----------------------------- renderer --------------------------------- */
 
@@ -593,9 +817,13 @@ await Promise.all([
       "utf8",
     ),
   ),
-  // The hero is its own wide composition rather than a motif on the square
-  // canvas, so it is rendered separately.
-  writeFile(join(OUT, "hero-home.svg"), renderHero(), "utf8"),
+  // The hero slides are their own wide compositions rather than motifs on the
+  // square canvas, so they are rendered separately.
+  ...Object.entries(heroScenes).map(([file, scene]) =>
+    writeFile(join(OUT, file), renderHero(scene()), "utf8"),
+  ),
 ]);
 
-console.log(`Generated ${images.length + 1} images into public/images`);
+console.log(
+  `Generated ${images.length + Object.keys(heroScenes).length} images into public/images`,
+);
